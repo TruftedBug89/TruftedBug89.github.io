@@ -20,6 +20,10 @@ test('both offline shells ship their complete edition and theme control', () => 
         assert.match(html, /<select class="appearance" aria-label="Color theme"/);
         assert.match(read('css/edition.css'), /prefers-reduced-motion: reduce/);
     }
+    assert.ok(read('mobile/edition.css').includes('.skill-head { display: flex;'));
+    for (const p of ['/news.html', '/css/news.css', '/js/news.js']) {
+        assert.ok(read('sw.js').includes("'" + p + "'"), p);
+    }
 });
 
 test('theme follows the system until overridden, including with storage unavailable', () => {

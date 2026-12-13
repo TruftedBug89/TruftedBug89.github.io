@@ -60,9 +60,9 @@ const ConsentUI = {
         var banner = document.createElement('div');
         banner.className = 'cm-consent';
         banner.setAttribute('role', 'dialog');
-        banner.setAttribute('aria-label', 'Consentimiento de cookies');
+        banner.setAttribute('aria-label', 'Cookie and storage preferences');
         banner.setAttribute('aria-modal', 'true');
-        banner.setAttribute('lang', 'es');
+        banner.setAttribute('lang', 'en');
         banner.innerHTML = this._getBannerHTML();
         this._bindEvents(banner);
         this._trapFocus(banner);
@@ -77,42 +77,42 @@ const ConsentUI = {
             '  <div class="cm-consent__text">',
             '    <span class="cm-consent__icon" aria-hidden="true">\uD83C\uDF6A</span>',
             '    <div>',
-            '      <h2 class="cm-consent__title">Este sitio web utiliza cookies</h2>',
-            '      <p class="cm-consent__message">Usamos cookies propias para guardar tu progreso de aprendizaje y estad\u00EDsticas an\u00F3nimas de uso. No hay anuncios, no hay patrocinadores, no vendemos tus datos. Solo tu aprendizaje, solo para ti.</p>',
+            '      <h2 class="cm-consent__title">Local storage &amp; cookies</h2>',
+            '      <p class="cm-consent__message">ZHI Studio stores your study progress and optional anonymous usage metrics locally in this browser. No ads, no trackers, no third-party data sales.</p>',
             '    </div>',
             '  </div>',
             '  <div class="cm-consent__actions">',
-            '    <button type="button" class="cm-consent__btn cm-consent__btn--primary" data-consent-action="accept-all">Aceptar todas</button>',
-            '    <button type="button" class="cm-consent__btn cm-consent__btn--secondary" data-consent-action="necessary-only">Solo necesarias</button>',
-            '    <button type="button" class="cm-consent__link" data-consent-action="config" aria-expanded="false" aria-controls="cookie-config-panel">Configurar</button>',
+            '    <button type="button" class="cm-consent__btn cm-consent__btn--primary" data-consent-action="accept-all">Accept all</button>',
+            '    <button type="button" class="cm-consent__btn cm-consent__btn--secondary" data-consent-action="necessary-only">Necessary only</button>',
+            '    <button type="button" class="cm-consent__link" data-consent-action="config" aria-expanded="false" aria-controls="cookie-config-panel">Configure</button>',
             '  </div>',
             '  <div class="cm-consent__footer">',
-            '    <a href="legal/cookies.html" class="cm-consent__policy-link">Pol\u00EDtica de Cookies</a>',
+            '    <a href="legal/cookies.html" class="cm-consent__policy-link">Cookie Policy</a>',
             '  </div>',
             '</div>',
             '<div class="cm-consent__config" id="cookie-config-panel" hidden>',
             '  <div class="cm-consent__config-item">',
             '    <div class="cm-consent__config-info">',
-            '      <span class="cm-consent__config-label">Cookies necesarias</span>',
-            '      <span class="cm-consent__config-desc">Para guardar tu progreso y sesi\u00F3n</span>',
+            '      <span class="cm-consent__config-label">Essential storage</span>',
+            '      <span class="cm-consent__config-desc">Keeps your study progress and theme settings</span>',
             '    </div>',
             '    <label class="cm-consent__toggle cm-consent__toggle--disabled">',
-            '      <input type="checkbox" checked disabled aria-label="Cookies necesarias, siempre activas">',
+            '      <input type="checkbox" checked disabled aria-label="Essential storage, always active">',
             '      <span class="cm-consent__toggle-slider" aria-hidden="true"></span>',
-            '      <span class="cm-consent__toggle-state">Siempre activo</span>',
+            '      <span class="cm-consent__toggle-state">Always active</span>',
             '    </label>',
             '  </div>',
             '  <div class="cm-consent__config-item">',
             '    <div class="cm-consent__config-info">',
-            '      <label class="cm-consent__config-label" for="cookie-toggle-analytics">Cookies anal\u00EDticas</label>',
-            '      <span class="cm-consent__config-desc">Estad\u00EDsticas an\u00F3nimas de uso</span>',
+            '      <label class="cm-consent__config-label" for="cookie-toggle-analytics">Local usage stats</label>',
+            '      <span class="cm-consent__config-desc">Anonymous local accuracy and session counters</span>',
             '    </div>',
             '    <label class="cm-consent__toggle">',
-            '      <input type="checkbox" id="cookie-toggle-analytics" data-consent-toggle="analytics"' + (analyticsOn ? ' checked' : '') + ' aria-label="Cookies anal\u00EDticas, estad\u00EDsticas an\u00F3nimas de uso">',
+            '      <input type="checkbox" id="cookie-toggle-analytics" data-consent-toggle="analytics"' + (analyticsOn ? ' checked' : '') + ' aria-label="Local usage stats, anonymous counters">',
             '      <span class="cm-consent__toggle-slider" aria-hidden="true"></span>',
             '    </label>',
             '  </div>',
-            '  <button type="button" class="cm-consent__btn cm-consent__btn--primary" data-consent-action="save-preferences">Guardar preferencias</button>',
+            '  <button type="button" class="cm-consent__btn cm-consent__btn--primary" data-consent-action="save-preferences">Save preferences</button>',
             '</div>'
         ].join('\n');
     },

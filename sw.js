@@ -1,5 +1,5 @@
-const VERSION = '13';
-const CACHE_NAME = 'chinese-master-v13';
+const VERSION = '14';
+const CACHE_NAME = 'chinese-master-v14';
 const LARGE_DATA_FILES = [
   'reading-mega', 'hsk-quadruple', 'reading-charmatch-extra',
   'reading-passage-extra', 'dialogues-mega', 'listening-comprehension-extra',
@@ -10,8 +10,11 @@ const LARGE_DATA_FILES = [
 const PRECACHE_URLS = [
   '/',
   '/chinese.html',
+  '/news.html',
   '/css/portal.css',
+  '/css/news.css',
   '/js/portal.js',
+  '/js/news.js',
   '/assets/destinations.png',
   '/assets/hero-zen-studio.jpg',
   '/assets/vocab-mastery-card.jpg',
@@ -202,7 +205,7 @@ self.addEventListener('fetch', function(event) {
       return caches.match(event.request).then(function(cached) {
         if (cached) return cached;
         if (event.request.mode === 'navigate' || (event.request.headers.get('accept') && event.request.headers.get('accept').includes('text/html'))) {
-          return caches.match(url.pathname === '/chinese.html' ? '/chinese.html' : '/');
+          return caches.match(url.pathname === '/chinese.html' ? '/chinese.html' : (url.pathname === '/news.html' ? '/news.html' : '/'));
         }
         return new Response('', { status: 404, statusText: 'Offline' });
       });

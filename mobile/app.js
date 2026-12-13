@@ -787,7 +787,7 @@
  '<div class="home-date">' + esc(todayLabel()) + ' · ZHI Studio Mobile</div>' +
 
  '<div class="daily-word">' +
- '<span class="dw-badge">📖 Word of the day</span>' +
+ '<span class="dw-badge">Word of the day</span>' +
  '<button class="dw-play" data-act="play-daily" aria-label="Pronounce ' + esc(w.c) + '">🔊</button>' +
  '<div class="dw-hanzi cn">' + esc(w.c) + '</div>' +
  '<div class="dw-pinyin">' + esc(w.p) + '</div>' +
@@ -812,7 +812,7 @@
 
  (lastLog
  ? '<div class="section-title">Continue learning</div>' +
- '<button class="btn" data-act="continue-last"><span>▶️ ' + esc(SKILL_LABELS[lastLog.skill] || lastLog.skill) + '</span><span class="btn-sub">Last session: ' + lastLog.c + '/' + lastLog.t + ' · +' + lastLog.xp + ' XP on ' + esc(lastLog.date) + '</span></button>'
+ '<button class="btn" data-act="continue-last"><span>' + esc(SKILL_LABELS[lastLog.skill] || lastLog.skill) + '</span><span class="btn-sub">Last session: ' + lastLog.c + '/' + lastLog.t + ' · +' + lastLog.xp + ' XP on ' + esc(lastLog.date) + '</span></button>'
  : '') +
 
  '<div class="section-title">Quick practice</div>' +
@@ -835,16 +835,16 @@
  function screenPracticeMenu(view) {
  view.innerHTML =
  '<div class="subhead"><div><h1>Practice</h1><div class="subhead-note">Pick a skill - only its data loads, so it’s fast.</div></div></div>' +
- '<button class="btn" data-act="go-vocab"><span>🀄 Vocabulary</span><span class="btn-sub">HSK 1–5 word flashcards & multiple-choice quiz</span></button>' +
- '<button class="btn" data-act="go-listening"><span>🎧 Listening</span><span class="btn-sub">Dictation, comprehension, minimal pairs</span></button>' +
- '<button class="btn" data-act="go-reading"><span>📖 Reading</span><span class="btn-sub">Characters, sentence completion, context clues, passages</span></button>' +
- '<button class="btn" data-act="go-grammar"><span>🔤 Grammar</span><span class="btn-sub">HSK grammar patterns with example drills</span></button>' +
- '<button class="btn" data-act="go-speaking"><span>🗣 Speaking</span><span class="btn-sub">Pronunciation, shadowing, sentence reading, tone drills</span></button>' +
- '<button class="btn" data-act="go-dialogues"><span>💬 Dialogues</span><span class="btn-sub">80+ real conversation scenarios by topic</span></button>' +
- '<button class="btn" data-act="go-cultural"><span>🏮 Culture</span><span class="btn-sub">Festivals, customs and cultural notes</span></button>' +
- '<button class="btn" data-act="go-phrases"><span>🗺 Real-World Phrases</span><span class="btn-sub">750+ phrases for real situations</span></button>' +
- '<button class="btn" data-act="go-placement"><span>🧭 Placement Test</span><span class="btn-sub">Find your HSK level in ~4 rounds</span></button>' +
- '<button class="btn" data-act="go-tones"><span>🎵 Tone Practice</span><span class="btn-sub">Hear a syllable, pick the tone</span></button>';
+ '<button class="btn" data-act="go-vocab"><span>Vocabulary</span><span class="btn-sub">HSK 1–5 word flashcards & multiple-choice quiz</span></button>' +
+ '<button class="btn" data-act="go-listening"><span>Listening</span><span class="btn-sub">Dictation, comprehension, minimal pairs</span></button>' +
+ '<button class="btn" data-act="go-reading"><span>Reading</span><span class="btn-sub">Characters, sentence completion, context clues, passages</span></button>' +
+ '<button class="btn" data-act="go-grammar"><span>Grammar</span><span class="btn-sub">HSK grammar patterns with example drills</span></button>' +
+ '<button class="btn" data-act="go-speaking"><span>Speaking</span><span class="btn-sub">Pronunciation, shadowing, sentence reading, tone drills</span></button>' +
+ '<button class="btn" data-act="go-dialogues"><span>Dialogues</span><span class="btn-sub">80+ real conversation scenarios by topic</span></button>' +
+ '<button class="btn" data-act="go-cultural"><span>Culture</span><span class="btn-sub">Festivals, customs and cultural notes</span></button>' +
+ '<button class="btn" data-act="go-phrases"><span>Real-World Phrases</span><span class="btn-sub">750+ phrases for real situations</span></button>' +
+ '<button class="btn" data-act="go-placement"><span>Placement Test</span><span class="btn-sub">Find your HSK level in ~4 rounds</span></button>' +
+ '<button class="btn" data-act="go-tones"><span>Tone Practice</span><span class="btn-sub">Hear a syllable, pick the tone</span></button>';
  }
 
  /* ---- vocab picker ---- */
@@ -870,20 +870,20 @@
  function screenListeningPicker(view) {
  view.innerHTML =
  screenHeader('Listening', 'Audio plays with your device’s voice') +
- '<button class="btn" data-act="listen-start:dictation"><span>✍️ Dictation</span><span class="btn-sub">Hear the word - pick the meaning</span></button>' +
- '<button class="btn" data-act="listen-start:comprehension"><span>📻 Comprehension</span><span class="btn-sub">Listen to short passages, answer questions</span></button>' +
- '<button class="btn" data-act="listen-start:minimal"><span>🔊 Minimal Pairs</span><span class="btn-sub">Tone pairs like mā vs mǎ</span></button>' +
- '<button class="btn" data-act="go-dialogues"><span>💬 Dialogues</span><span class="btn-sub">Full scenarios - tap to listen</span></button>';
+ '<button class="btn" data-act="listen-start:dictation"><span>Dictation</span><span class="btn-sub">Hear the word - pick the meaning</span></button>' +
+ '<button class="btn" data-act="listen-start:comprehension"><span>Comprehension</span><span class="btn-sub">Listen to short passages, answer questions</span></button>' +
+ '<button class="btn" data-act="listen-start:minimal"><span>Minimal Pairs</span><span class="btn-sub">Tone pairs like mā vs mǎ</span></button>' +
+ '<button class="btn" data-act="go-dialogues"><span>Dialogues</span><span class="btn-sub">Full scenarios - tap to listen</span></button>';
  }
 
  /* ---- reading picker ---- */
  function screenReadingPicker(view) {
  view.innerHTML =
  screenHeader('Reading', 'From single characters to full passages') +
- '<button class="btn" data-act="read-start:chars"><span>🀄 Characters</span><span class="btn-sub">What does this character mean?</span></button>' +
- '<button class="btn" data-act="read-start:sentences"><span>🧩 Sentence Completion</span><span class="btn-sub">Fill the missing word</span></button>' +
- '<button class="btn" data-act="read-start:context"><span>🔎 Context Clues</span><span class="btn-sub">Guess the unknown word</span></button>' +
- '<button class="btn" data-act="read-start:passages"><span>📖 Passages</span><span class="btn-sub">Read & answer questions</span></button>';
+ '<button class="btn" data-act="read-start:chars"><span>Characters</span><span class="btn-sub">What does this character mean?</span></button>' +
+ '<button class="btn" data-act="read-start:sentences"><span>Sentence Completion</span><span class="btn-sub">Fill the missing word</span></button>' +
+ '<button class="btn" data-act="read-start:context"><span>Context Clues</span><span class="btn-sub">Guess the unknown word</span></button>' +
+ '<button class="btn" data-act="read-start:passages"><span>Passages</span><span class="btn-sub">Read & answer questions</span></button>';
  }
 
  /* ---- grammar ---- */
@@ -948,10 +948,10 @@
  view.innerHTML =
  screenHeader('Speaking', 'Listen, repeat aloud, then answer') +
  '<div class="card speak-tip"><p>🎤 Use headphones in a quiet spot. Say each line out loud - your device’s voice is the model, your voice is the practice.</p></div>' +
- '<button class="btn" data-act="speak-start:pronunciation"><span>🔊 Pronunciation</span><span class="btn-sub">Hear the word, repeat, check the meaning</span></button>' +
- '<button class="btn" data-act="speak-start:shadowing"><span>🪞 Shadowing</span><span class="btn-sub">Echo full phrases & tone sandhi</span></button>' +
- '<button class="btn" data-act="speak-start:sentenceReading"><span>🗣 Sentence Reading</span><span class="btn-sub">Natural sentences to read aloud</span></button>' +
- '<button class="btn" data-act="tones-start"><span>🎵 Tone Practice</span><span class="btn-sub">Hear a syllable - which tone is it?</span></button>';
+ '<button class="btn" data-act="speak-start:pronunciation"><span>Pronunciation</span><span class="btn-sub">Hear the word, repeat, check the meaning</span></button>' +
+ '<button class="btn" data-act="speak-start:shadowing"><span>Shadowing</span><span class="btn-sub">Echo full phrases & tone sandhi</span></button>' +
+ '<button class="btn" data-act="speak-start:sentenceReading"><span>Sentence Reading</span><span class="btn-sub">Natural sentences to read aloud</span></button>' +
+ '<button class="btn" data-act="tones-start"><span>Tone Practice</span><span class="btn-sub">Hear a syllable - which tone is it?</span></button>';
  }
  function startSpeaking(type) {
  withLoading('Speaking', '', function () { return loadData('speaking'); }, function () {
@@ -1503,7 +1503,7 @@
  '<div class="card">' +
  '<div class="skill-head"><span>Level ' + lv + '</span><span class="pct">' + prog + '/250 XP</span></div>' +
  '<div class="bar"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
- '<p style="margin:10px 0 0">🔥 Streak <b>' + d.streak.count + ' days</b> · Total <b>' + d.xp + ' XP</b> · <b>' + learnedCount() + '</b> words learned · best session <b>' + d.bestAcc + '%</b></p>' +
+ '<p style="margin:10px 0 0">🔥 Streak <b>' + d.streak.count + (d.streak.count === 1 ? ' day' : ' days') + '</b> · Total <b>' + d.xp + ' XP</b> · <b>' + learnedCount() + '</b> words learned · best session <b>' + d.bestAcc + '%</b></p>' +
  (d.placement > 0 ? '<p style="margin:6px 0 0">🧭 Placement level: <b>HSK ' + d.placement + '</b> <button class="linklike" data-act="go-placement">retake</button></p>' : '') +
  '</div>' +
  '<div class="section-title">This week</div>' +
@@ -1545,7 +1545,8 @@
  '</div>' +
  '<div class="section-title">Site</div>' +
  '<div class="card">' +
- '<button class="btn" data-act="desktop">🖥 Open the full desktop version</button>' +
+ '<button class="btn" data-act="desktop">Open the full desktop version</button>' +
+ '<a class="btn" href="../" style="text-align:center;text-decoration:none;margin-top:8px">Back to Main Menu</a>' +
  '<p class="faint" style="margin:10px 0 0">ZHI Studio Mobile · lightweight companion app. Desktop site keeps all its features.</p>' +
  '</div>';
  var nameInput = $('set-name');
@@ -1796,7 +1797,7 @@
  if (key === 'export') { exportProgress(); return; }
  if (key === 'reset') { resetProgress(); return; }
  if (key === 'desktop') {
- try { location.href = '../index.html?desktop=1'; } catch (err) {}
+ try { location.href = '../chinese.html?desktop=1'; } catch (err) {}
  return;
  }
  });

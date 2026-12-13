@@ -632,7 +632,7 @@ const Dashboard = {
  }
  if (todayXp > 0 && streak > 0) return "You've earned " + todayXp + " XP today. Streak at " + streak + ".";
  if (todayXp > 0) return "You've earned " + todayXp + " XP today. Keep going.";
- if (streak > 0) return "Streak at " + streak + " days. Earn XP to extend it today.";
+ if (streak > 0) return "Streak at " + streak + (streak === 1 ? " day." : " days.") + " Earn XP to extend it today.";
  return "Continue your Chinese learning journey";
  },
 

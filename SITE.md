@@ -8,7 +8,7 @@ Desktop module links use `#module-<name>`. The controller in `js/app.js` owns na
 
 Both study pages load `css/edition.css` for shared colors and typography. Desktop uses `css/studio.css` and `css/practice.css` for layout and exercises. The standalone phone layout uses `mobile/edition.css`. Both pages load `js/appearance.js` early to apply the system theme or the saved `zhi.appearance` preference independently of study progress. When updating shared assets, refresh both service worker caches.
 
-## Connect Daily AI News
+## Connect My Feed
 
 1. Get an API key from the [TwexAPI dashboard](https://twexapi.io/dashboard). Review [credit pricing](https://docs.twexapi.io/guides/pricing). A public X profile is required. No X password or session cookie is needed.
 2. In [Actions secrets](https://github.com/TruftedBug89/TruftedBug89.github.io/settings/secrets/actions), create `TWEXAPI_KEY` for the TwexAPI key and `X_SCREEN_NAME` for the public X handle (with or without @). Keep both out of source files.
@@ -16,9 +16,9 @@ Both study pages load `css/edition.css` for shared colors and typography. Deskto
 
 The workflow runs on pushes to main, on manual dispatch and daily at 06:17 UTC. With both secrets absent it publishes the checked-in empty feed. Partial configuration or a failed HTTP request stops deployment so the previous site stays online. Remove both secrets and run the workflow again to clear the published feed.
 
-Each build sends the handle to TwexAPI for one page of up to 20 recent native reposts, ordered newest first. The search usually covers 7 to 10 days. Each successful refresh replaces the feed, including when there are no results. Only nested originals from matching accounts are considered. Reposting is the editorial selection mechanism. There is no automatic AI topic filter. Only standalone public originals with author metadata are eligible. Original posts by the curator, self-reposts, quotes, replies, known curator references and unavailable sources are omitted. The public file contains original text, author attribution, avatar URL, original timestamp and source link. Raw API responses stay in memory.
+Each build sends the handle to TwexAPI for one page of up to 20 recent native reposts, ordered newest first. The search usually covers 7 to 10 days. Each successful refresh replaces the feed, including when there are no results. Only nested originals from matching accounts are considered. Original posts by the curator, self-reposts, quotes, replies, known curator references and unavailable sources are omitted. Original poster attribution (`author`, `@handle`, avatar URL, and `x.com` status links) is stripped so the public file contains only original post text, extracted photos/videos/GIFs, external non-X links, and the original timestamp. Raw API responses stay in memory.
 
-The browser requests the public file and loads author avatars from X's image CDN. It never requests the private timeline. This hides the curator's direct account details but cannot prevent correlation by selection, ordering, indirect references or external links. Removed content may remain visible until the next successful refresh.
+The browser requests the public file and loads media directly from X's media CDN with `no-referrer`. It never requests the private timeline. While direct poster and curator identity fields are omitted from the published file, repost ordering or verbatim text search can still be correlated externally. Removed content may remain visible until the next successful refresh.
 
 ## Verify
 

@@ -39,10 +39,14 @@ var MobileShell = (function () {
                     { type: 'divider' },
                     { label: i18n.t('settings.profile_and_sessions'), icon: '👤', action: 'profile' },
                     { label: i18n.t('settings.keyboard_shortcuts'), icon: '⌨️', action: 'shortcuts' },
-                    { label: i18n.t('settings.settings'), icon: '⚙️', action: 'settings' }
+                    { label: i18n.t('settings.settings'), icon: '⚙️', action: 'settings' },
+                    { type: 'divider' },
+                    { label: 'Main menu', icon: '←', action: 'portal' }
                 ],
                 onAction: function (action) {
-                    if (action === 'profile') {
+                    if (action === 'portal') {
+                        try { location.href = './'; } catch (e) {}
+                    } else if (action === 'profile') {
                         if (typeof SessionManagerUI !== 'undefined') {
                             SessionManagerUI.open();
                         }

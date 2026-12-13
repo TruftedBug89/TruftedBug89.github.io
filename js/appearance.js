@@ -14,9 +14,10 @@
         root.dataset.edition = dark ? 'dark' : 'light';
         document.body.classList.toggle('theme-light', !dark);
         document.body.classList.toggle('theme-dark', dark);
-        document.querySelector('meta[name="color-scheme"]').content = root.dataset.edition;
-        document.querySelector('meta[name="theme-color"]').content =
-            getComputedStyle(root).getPropertyValue('--paper').trim();
+        const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+        if (schemeMeta) schemeMeta.content = root.dataset.edition;
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.content = getComputedStyle(root).getPropertyValue('--paper').trim();
         const selector = document.querySelector('.appearance');
         if (!selector) return;
         selector.value = preference;

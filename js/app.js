@@ -340,7 +340,8 @@ const App = {
  ];
 
  var html =
- '<a class="nav-brand" href="./" aria-label="Back to main menu">' +
+ '<a class="nav-menu-back" href="./" aria-label="Back to main menu">&#8592; Main menu</a>' +
+ '<a class="nav-brand" href="#module-dashboard" data-module="dashboard" aria-label="ZHI Studio Dashboard">' +
  '<span class="nav-brand__seal" lang="zh">知</span>' +
  '<span class="nav-brand__copy"><strong>ZHI STUDIO</strong><span>LANGUAGE SYSTEM</span></span>' +
  '</a>' +

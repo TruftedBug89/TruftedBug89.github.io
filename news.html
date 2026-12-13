@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#090c12">
-  <title>Daily AI News · TruftedBug89</title>
+  <title>My Feed · TruftedBug89</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="css/portal.css">
   <link rel="stylesheet" href="css/news.css">
   <script defer src="vendor/gsap.min.js"></script>
@@ -14,9 +15,14 @@
 <body>
   <main class="news">
     <a class="back" href="./">← Main menu</a>
-    <header><h1>Daily AI News</h1></header>
-    <section aria-label="Recent posts" aria-live="polite">
-      <p>Loading posts…</p>
+    <header>
+      <div class="header-copy">
+        <span class="header-kicker">CURATED STREAM</span>
+        <h1>My Feed</h1>
+      </div>
+    </header>
+    <section aria-label="Feed posts" aria-live="polite">
+      <p class="feed-state">Loading posts…</p>
     </section>
     <noscript>Enable JavaScript to read the feed.</noscript>
   </main>
