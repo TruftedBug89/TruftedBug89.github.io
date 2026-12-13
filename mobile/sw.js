@@ -1,5 +1,5 @@
 /* ============================================
-   ZHI Studio — Mobile service worker
+   ZHI Studio - Mobile service worker
    Scope: /mobile/ only. The desktop app's own
    service worker is untouched.
    ============================================ */

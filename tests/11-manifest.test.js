@@ -5,7 +5,7 @@ import path from 'path';
 
 const ROOT_DIR = path.join(import.meta.dirname, '..');
 
-describe('11 — Manifest Validation', () => {
+describe('11 - Manifest Validation', () => {
   let manifest;
 
   it('manifest.json exists', () => {

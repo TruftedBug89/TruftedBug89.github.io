@@ -5,7 +5,7 @@ import path from 'path';
 
 const ROOT_DIR = path.join(import.meta.dirname, '..');
 
-describe('10 — Asset Integrity', () => {
+describe('10 - Asset Integrity', () => {
   let indexContent;
   let scriptPaths = [];
   let cssPaths = [];

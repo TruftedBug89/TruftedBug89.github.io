@@ -5,7 +5,7 @@ import path from 'path';
 
 const ROOT_DIR = path.join(import.meta.dirname, '..');
 
-describe('15 — Animations Wiring', () => {
+describe('15 - Animations Wiring', () => {
   let indexContent;
   let animContent;
   let appContent;
@@ -22,7 +22,7 @@ describe('15 — Animations Wiring', () => {
   it('chinese.html links css/loading.css (required for .fade-out loader fade)', () => {
     assert.ok(
       /href="css\/loading\.css"/.test(indexContent),
-      'css/loading.css not linked in chinese.html — loader .fade-out path broken'
+      'css/loading.css not linked in chinese.html - loader .fade-out path broken'
     );
     assert.ok(fs.existsSync(path.join(ROOT_DIR, 'css', 'loading.css')), 'css/loading.css missing on disk');
   });
@@ -34,7 +34,7 @@ describe('15 — Animations Wiring', () => {
 
   it('css/animations.css defines .gsap-reveal-visible visibility rule (no-GSAP fallback)', () => {
     const animCss = fs.readFileSync(path.join(ROOT_DIR, 'css', 'animations.css'), 'utf8');
-    assert.ok(/\.gsap-reveal-visible/.test(animCss), '.gsap-reveal-visible rule missing — no-GSAP fallback leaves elements invisible');
+    assert.ok(/\.gsap-reveal-visible/.test(animCss), '.gsap-reveal-visible rule missing - no-GSAP fallback leaves elements invisible');
   });
 
   it('animations.js exposes required InkAnimations API surface', () => {
@@ -55,7 +55,7 @@ describe('15 — Animations Wiring', () => {
   });
 
   it('animations.js gates heavy effects on isTouch + saveData (navigator.connection)', () => {
-    assert.ok(/navigator\.connection/.test(animContent), 'no navigator.connection check — saveData gating missing');
+    assert.ok(/navigator\.connection/.test(animContent), 'no navigator.connection check - saveData gating missing');
     assert.ok(/isLowEnd/.test(animContent), 'isLowEnd flag not defined');
     assert.ok(/_heavyEffectsAllowed/.test(animContent), '_heavyEffectsAllowed helper missing');
     // Particles, parallax, tilt, magnetic must reference the heavy-effects gate
@@ -82,7 +82,7 @@ describe('15 — Animations Wiring', () => {
   });
 
   it('animations.js pageTransition skips old-module fade when moduleExit owns it', () => {
-    assert.ok(/_moduleExiting/.test(animContent), 'pageTransition does not check _moduleExiting — double-tween overlap with moduleExit');
+    assert.ok(/_moduleExiting/.test(animContent), 'pageTransition does not check _moduleExiting - double-tween overlap with moduleExit');
   });
 
   it('chinese.html has no reference to fix.js (deleted one-off)', () => {
@@ -120,7 +120,7 @@ describe('15 — Animations Wiring', () => {
       const content = fs.readFileSync(path.join(ROOT_DIR, f), 'utf8');
       let ok;
       try { new Function(content); ok = true; } catch (e) { ok = false; }
-      assert.ok(ok, `${f} — syntax error`);
+      assert.ok(ok, `${f} - syntax error`);
     }
   });
 
@@ -171,7 +171,7 @@ describe('15 — Animations Wiring', () => {
   it('animations.js initializes window.InkAnimations namespace BEFORE any property assignments in IIFE body', () => {
     // The IIFE assigns window.InkAnimations.revealModule and window.InkAnimations.refreshInteractions
     // in the IIFE body (outside init()). Without early namespace init, these throw TypeError
-    // and kill the entire IIFE — breaking all animations.
+    // and kill the entire IIFE - breaking all animations.
     const namespaceInitIdx = animContent.indexOf("window.InkAnimations = window.InkAnimations || {}");
     assert.ok(namespaceInitIdx > -1, 'window.InkAnimations namespace not initialized in animations.js');
     // Find first property assignment (revealModule or refreshInteractions)

@@ -9,7 +9,7 @@
                 "LearningResource"
             ],
             "@id": "https://truftedbug89.github.io/chinese.html#app",
-            "name": "中文大师 — Chinese Master",
+            "name": "中文大师 - Chinese Master",
             "description": "Free Chinese learning tool with HSK 1-5 vocabulary, listening, reading, grammar, speaking, and spaced-repetition flashcards. Works offline.",
             "applicationCategory": "EducationalApplication",
             "operatingSystem": "Any",

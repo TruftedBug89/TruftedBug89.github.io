@@ -5,7 +5,7 @@ import path from 'path';
 
 const ROOT_DIR = path.join(import.meta.dirname, '..');
 
-describe('14 — PWA Readiness', () => {
+describe('14 - PWA Readiness', () => {
   it('chinese.html has apple-mobile-web-app-capable meta', () => {
     const content = fs.readFileSync(path.join(ROOT_DIR, 'chinese.html'), 'utf8');
     assert.ok(/apple-mobile-web-app-capable.*yes/.test(content), 'missing apple mobile web capable');
@@ -66,7 +66,7 @@ describe('14 — PWA Readiness', () => {
     const content = fs.readFileSync(path.join(ROOT_DIR, 'chinese.html'), 'utf8');
     const remoteScripts = content.matchAll(/<script[^>]+src="https?:\/\/[^"]+"/g);
     const count = [...remoteScripts].length;
-    assert.equal(count, 0, `${count} remote scripts found — app should have no external JS deps`);
+    assert.equal(count, 0, `${count} remote scripts found - app should have no external JS deps`);
   });
 
   it('fonts loaded via display=swap for performance', () => {

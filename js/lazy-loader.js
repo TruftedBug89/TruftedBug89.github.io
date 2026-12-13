@@ -1,5 +1,5 @@
 // ============================================
-// CHINESE MASTER — Lazy Data Loader
+// CHINESE MASTER - Lazy Data Loader
 // Dynamically loads per-module data files on demand.
 // Trims initial payload from ~15MB to ~2MB.
 // ============================================

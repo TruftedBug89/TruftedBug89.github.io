@@ -5,7 +5,7 @@ import path from 'path';
 
 const ROOT_DIR = path.join(import.meta.dirname, '..');
 
-describe('12 — Service Worker Validation', () => {
+describe('12 - Service Worker Validation', () => {
   let swContent;
 
   it('sw.js exists and has CACHE_NAME', () => {

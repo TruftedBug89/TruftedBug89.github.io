@@ -5,7 +5,7 @@ import path from 'path';
 
 const ROOT_DIR = path.join(import.meta.dirname, '..');
 
-describe('13 — DOM & Script Smoke', () => {
+describe('13 - DOM & Script Smoke', () => {
   it('all JS files in js/ are syntactically valid', () => {
     const jsDir = path.join(ROOT_DIR, 'js');
     const files = fs.readdirSync(jsDir).filter(f => f.endsWith('.js'));
@@ -21,7 +21,7 @@ describe('13 — DOM & Script Smoke', () => {
       } catch (e) {
         parseable = false;
       }
-      assert.ok(parseable, `${f} — syntax error in JS file`);
+      assert.ok(parseable, `${f} - syntax error in JS file`);
     }
   });
 
@@ -40,7 +40,7 @@ describe('13 — DOM & Script Smoke', () => {
       } catch (e) {
         parseable = false;
       }
-      assert.ok(parseable, `${f} — syntax error`);
+      assert.ok(parseable, `${f} - syntax error`);
     }
   });
 
@@ -66,7 +66,7 @@ describe('13 — DOM & Script Smoke', () => {
       } catch (e) {
         parseable = false;
       }
-      assert.ok(parseable, `${f} — syntax error`);
+      assert.ok(parseable, `${f} - syntax error`);
     }
   });
 
@@ -122,7 +122,7 @@ describe('13 — DOM & Script Smoke', () => {
       } catch (e) {
         parseable = false;
       }
-      assert.ok(parseable, `${f} — syntax error in data file`);
+      assert.ok(parseable, `${f} - syntax error in data file`);
     }
   });
 });

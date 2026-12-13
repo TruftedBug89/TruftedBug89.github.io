@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="description" content="ZHI Studio mobile — a fast, lightweight Chinese learning app for vocabulary, listening, reading and grammar.">
+    <meta name="description" content="ZHI Studio mobile - a fast, lightweight Chinese learning app for vocabulary, listening, reading and grammar.">
     <meta name="theme-color" content="#080b16">
     <meta name="color-scheme" content="dark">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -44,7 +44,7 @@
 
     <script src="app.js"></script>
     <script>
-        // Lightweight service worker (mobile scope only — desktop app untouched)
+        // Lightweight service worker (mobile scope only - desktop app untouched)
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
             navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
         }
