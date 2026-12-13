@@ -54,9 +54,9 @@ describe('12 — Service Worker Validation', () => {
     assert.ok(/caches\.match/.test(swContent), 'missing cache.match in fetch handler');
   });
 
-  it('index.html has register-sw.js script', () => {
-    const indexContent = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
-    assert.ok(/register-sw\.js/.test(indexContent), 'register-sw.js not referenced in index.html');
+  it('chinese.html has register-sw.js script', () => {
+    const indexContent = fs.readFileSync(path.join(ROOT_DIR, 'chinese.html'), 'utf8');
+    assert.ok(/register-sw\.js/.test(indexContent), 'register-sw.js not referenced in chinese.html');
   });
 
   it('register-sw.js exists', () => {

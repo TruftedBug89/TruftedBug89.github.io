@@ -1,5 +1,5 @@
-const VERSION = '10';
-const CACHE_NAME = 'chinese-master-v10';
+const VERSION = '11';
+const CACHE_NAME = 'chinese-master-v11';
 const LARGE_DATA_FILES = [
   'reading-mega', 'hsk-quadruple', 'reading-charmatch-extra',
   'reading-passage-extra', 'dialogues-mega', 'listening-comprehension-extra',
@@ -9,6 +9,10 @@ const LARGE_DATA_FILES = [
 
 const PRECACHE_URLS = [
   '/',
+  '/chinese.html',
+  '/css/portal.css',
+  '/js/portal.js',
+  '/assets/destinations.png',
   '/assets/hero-zen-studio.jpg',
   '/assets/vocab-mastery-card.jpg',
   '/assets/culture-dialogue-bg.jpg',
@@ -102,6 +106,10 @@ const PRECACHE_URLS = [
   '/components/mobile-tabbar.js',
   '/components/dashboard.js',
   '/data/placement-bank.js',
+  '/components/vocabulary-learner.js',
+  '/components/vocabulary-cards.js',
+  '/components/vocabulary-review.js',
+  '/components/vocabulary-browser.js',
   '/js/lazy-loader.js',
 ];
 
@@ -185,7 +193,7 @@ self.addEventListener('fetch', function(event) {
       return caches.match(event.request).then(function(cached) {
         if (cached) return cached;
         if (event.request.mode === 'navigate' || (event.request.headers.get('accept') && event.request.headers.get('accept').includes('text/html'))) {
-          return caches.match('/');
+          return caches.match(url.pathname === '/chinese.html' ? '/chinese.html' : '/');
         }
         return new Response('', { status: 404, statusText: 'Offline' });
       });

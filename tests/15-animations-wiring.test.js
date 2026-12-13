@@ -10,8 +10,8 @@ describe('15 — Animations Wiring', () => {
   let animContent;
   let appContent;
 
-  it('index.html, animations.js, app.js are readable', () => {
-    indexContent = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+  it('chinese.html, animations.js, app.js are readable', () => {
+    indexContent = fs.readFileSync(path.join(ROOT_DIR, 'chinese.html'), 'utf8');
     animContent = fs.readFileSync(path.join(ROOT_DIR, 'js', 'animations.js'), 'utf8');
     appContent = fs.readFileSync(path.join(ROOT_DIR, 'js', 'app.js'), 'utf8');
     assert.ok(indexContent.length > 100);
@@ -19,10 +19,10 @@ describe('15 — Animations Wiring', () => {
     assert.ok(appContent.length > 100);
   });
 
-  it('index.html links css/loading.css (required for .fade-out loader fade)', () => {
+  it('chinese.html links css/loading.css (required for .fade-out loader fade)', () => {
     assert.ok(
       /href="css\/loading\.css"/.test(indexContent),
-      'css/loading.css not linked in index.html — loader .fade-out path broken'
+      'css/loading.css not linked in chinese.html — loader .fade-out path broken'
     );
     assert.ok(fs.existsSync(path.join(ROOT_DIR, 'css', 'loading.css')), 'css/loading.css missing on disk');
   });
@@ -85,12 +85,12 @@ describe('15 — Animations Wiring', () => {
     assert.ok(/_moduleExiting/.test(animContent), 'pageTransition does not check _moduleExiting — double-tween overlap with moduleExit');
   });
 
-  it('index.html has no reference to fix.js (deleted one-off)', () => {
-    assert.ok(!/fix\.js/.test(indexContent), 'index.html still references fix.js');
+  it('chinese.html has no reference to fix.js (deleted one-off)', () => {
+    assert.ok(!/fix\.js/.test(indexContent), 'chinese.html still references fix.js');
     assert.ok(!fs.existsSync(path.join(ROOT_DIR, 'fix.js')), 'fix.js still exists in repo root');
   });
 
-  it('index.html has #app wrapper containing #main-nav and #main-content', () => {
+  it('chinese.html has #app wrapper containing #main-nav and #main-content', () => {
     const appOpen = indexContent.indexOf('<div id="app">');
     const appClose = indexContent.indexOf('</div>', appOpen);
     const navIdx = indexContent.indexOf('id="main-nav"', appOpen);
@@ -100,10 +100,10 @@ describe('15 — Animations Wiring', () => {
     assert.ok(contentIdx > appOpen && contentIdx < appClose, '#main-content not inside #app');
   });
 
-  it('index.html loads scripts in correct animation dependency order', () => {
+  it('chinese.html loads scripts in correct animation dependency order', () => {
     const order = (s) => {
       const i = indexContent.indexOf(s);
-      assert.ok(i > -1, `${s} not found in index.html`);
+      assert.ok(i > -1, `${s} not found in chinese.html`);
       return i;
     };
     const gsapIdx = order('vendor/gsap.min.js');
@@ -133,9 +133,9 @@ describe('15 — Animations Wiring', () => {
     assert.ok(/showToast/.test(body), 'celebrateLoginReward reduced-motion path has no showToast fallback');
   });
 
-  it('index.html loads vendor/lenis.min.js between ScrollTrigger and animations.js (3rd animation lib)', () => {
+  it('chinese.html loads vendor/lenis.min.js between ScrollTrigger and animations.js (3rd animation lib)', () => {
     const lenisIdx = indexContent.indexOf('vendor/lenis.min.js');
-    assert.ok(lenisIdx > -1, 'vendor/lenis.min.js not loaded in index.html');
+    assert.ok(lenisIdx > -1, 'vendor/lenis.min.js not loaded in chinese.html');
     const stIdx = indexContent.indexOf('vendor/ScrollTrigger.min.js');
     const animIdx = indexContent.indexOf('js/animations.js');
     assert.ok(stIdx < lenisIdx, 'lenis must load after ScrollTrigger');

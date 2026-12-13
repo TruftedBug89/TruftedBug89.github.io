@@ -9,7 +9,10 @@ var LazyLoader = (function () {
 
     // Map of module id → array of data file paths (relative to root)
     var componentFiles = {
-        vocabulary: ['components/vocabulary-learner.js'],
+        vocabulary: [
+            'components/vocabulary-learner.js', 'components/vocabulary-cards.js',
+            'components/vocabulary-review.js', 'components/vocabulary-browser.js'
+        ],
         listening: ['components/listening-module.js'],
         reading: ['components/reading-module.js'],
         grammar: ['components/grammar-module.js'],

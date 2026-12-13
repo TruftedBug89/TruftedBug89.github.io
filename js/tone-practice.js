@@ -57,67 +57,55 @@ const TonePractice = {
         return this.tonePairs[Math.floor(Math.random() * this.tonePairs.length)];
     },
 
-    // Generate tone quiz
+
+    // Sample characters, since a single syllable can appear in several pairs.
     generateQuiz(count = 10) {
-        const pairs = Utils.randomItems(this.tonePairs, count);
-        return pairs.map(pair => {
-            const showFirst = Math.random() > 0.5;
-            return {
-                question: showFirst ? pair.char1 : pair.char2,
-                pinyin: showFirst ? pair.pinyin1 : pair.pinyin2,
-                correctTone: showFirst ? pair.tone1 : pair.tone2,
-                options: [pair.tone1, pair.tone2],
-                pair: pair
-            };
-        });
+        const questions = new Map();
+        for (const pair of this.tonePairs) {
+            for (const side of [1, 2]) {
+                const question = pair['char' + side];
+                if (questions.has(question)) continue;
+                const answerPinyin = pair['pinyin' + side];
+                questions.set(question, {
+                    question,
+                    pinyin: this.addToneMarks(answerPinyin, 5),
+                    answerPinyin,
+                    correctTone: pair['tone' + side],
+                    options: [1, 2, 3, 4],
+                    pair
+                });
+            }
+        }
+        return Utils.randomItems([...questions.values()], count);
     },
 
-    // Check tone answer
     checkAnswer(pinyin, selectedTone) {
-        const toneNumber = this.getToneFromPinyin(pinyin);
-        return toneNumber === selectedTone;
+        return this.getToneFromPinyin(pinyin) === Number(selectedTone);
     },
 
-    // Get tone number from pinyin
+    // Decomposition keeps the diaeresis on ü separate from its tone.
+    toneMarks: ['\u0304', '\u0301', '\u030c', '\u0300'],
+
     getToneFromPinyin(pinyin) {
-        const toneMarks = {
-            'ā': 1, 'á': 2, 'ǎ': 3, 'à': 4,
-            'ē': 1, 'é': 2, 'ě': 3, 'è': 4,
-            'ī': 1, 'í': 2, 'ǐ': 3, 'ì': 4,
-            'ō': 1, 'ó': 2, 'ǒ': 3, 'ò': 4,
-            'ū': 1, 'ú': 2, 'ǔ': 3, 'ù': 4,
-            'ǖ': 1, 'ǘ': 2, 'ǚ': 3, 'ǜ': 4
-        };
-
-        for (const char of pinyin) {
-            if (toneMarks[char]) {
-                return toneMarks[char];
-            }
+        for (const mark of pinyin.normalize('NFD')) {
+            const index = this.toneMarks.indexOf(mark);
+            if (index >= 0) return index + 1;
         }
-
-        return 5; // Neutral tone
+        return 5;
     },
 
-    // Add tone marks to pinyin
     addToneMarks(pinyin, tone) {
-        const toneMap = {
-            'a': ['ā', 'á', 'ǎ', 'à'],
-            'e': ['ē', 'é', 'ě', 'è'],
-            'i': ['ī', 'í', 'ǐ', 'ì'],
-            'o': ['ō', 'ó', 'ǒ', 'ò'],
-            'u': ['ū', 'ú', 'ǔ', 'ù'],
-            'v': ['ǖ', 'ǘ', 'ǚ', 'ǜ']
-        };
+        const plain = pinyin.normalize('NFD')
+            .replace(/[\u0304\u0301\u030c\u0300]/g, '')
+            .normalize('NFC').replace(/v/g, 'ü').replace(/V/g, 'Ü');
+        const mark = this.toneMarks[tone - 1];
+        if (!mark) return plain;
 
-        // Find the main vowel
-        const vowels = ['a', 'e', 'i', 'o', 'u', 'v'];
-        for (const v of vowels) {
-            if (pinyin.includes(v)) {
-                return pinyin.replace(v, toneMap[v][tone - 1]);
-            }
-        }
-
-        return pinyin;
+        // Prefer a or e, then the o in ou, otherwise the final vowel.
+        const target = /[ae]/i.exec(plain) || /o(?=u)/i.exec(plain) || /[iouü](?!.*[iouü])/i.exec(plain);
+        if (!target) return plain;
+        const end = target.index + 1;
+        return (plain.slice(0, end) + mark + plain.slice(end)).normalize('NFC');
     },
 
     // Render tone practice UI
@@ -158,7 +146,9 @@ const TonePractice = {
                 var correct = parseInt(this.getAttribute('data-correct'));
                 var feedback = this.closest('.tone-question').querySelector('.tone-feedback');
                 var isCorrect = selected === correct;
-                feedback.textContent = isCorrect ? '\u2705 Correct!' : '\u274C Wrong — tone ' + correct;
+                const row = this.closest('.tone-question');
+                row.querySelector('.tone-pinyin').textContent = quiz[row.dataset.index].answerPinyin;
+                feedback.textContent = isCorrect ? '\u2705 Correct!' : '\u274C Wrong, tone ' + correct;
                 feedback.className = 'tone-feedback ' + (isCorrect ? 'correct' : 'incorrect');
                 feedback.style.display = 'block';
                 var siblings = this.parentElement.querySelectorAll('.tone-btn');

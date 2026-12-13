@@ -318,3 +318,28 @@ button { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
     *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 }
+
+/* Floating focus timer */
+.floating-timer {
+    background: var(--zhi-panel-strong);
+    border-color: var(--zhi-line);
+    color: var(--zhi-ink);
+}
+.floating-timer .timer-drag-handle {
+    touch-action: none;
+    color: var(--zhi-muted);
+    border-color: var(--zhi-line);
+    line-height: 1.5;
+}
+.floating-timer .timer-display {
+    color: var(--zhi-jade);
+    font-variant-numeric: tabular-nums;
+}
+.floating-timer .timer-controls button {
+    min-width: 44px;
+    min-height: 44px;
+}
+.floating-timer button:focus-visible {
+    outline: 2px solid var(--zhi-gold);
+    outline-offset: 2px;
+}

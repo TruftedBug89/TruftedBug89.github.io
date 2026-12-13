@@ -18,101 +18,100 @@ const AudioManager = {
     
     // Initialize audio manager
     init() {
+        if (!this.isSupported()) return;
         this.loadVoices();
-        
-        // Voices may load asynchronously
-        if (this.synth.onvoiceschanged !== undefined) {
+        if ('onvoiceschanged' in this.synth) {
             this.synth.onvoiceschanged = () => this.loadVoices();
         }
     },
-    
-    // Load available voices
+
     loadVoices() {
-        const voices = this.synth.getVoices();
-        
-        // Find Chinese voice
-        this.chineseVoice = voices.find(voice => 
-            voice.lang.includes('zh') || 
-            voice.lang.includes('cmn') ||
-            voice.name.includes('Chinese')
-        );
-        
-        // Fallback to any available voice
-        if (!this.chineseVoice && voices.length > 0) {
-            this.chineseVoice = voices[0];
-        }
+        const voices = this.getVoices();
+        const language = voice => voice.lang.toLowerCase().replace(/_/g, '-');
+        this.chineseVoice = voices.find(v => /^(zh|cmn)(-hans)?-cn$/.test(language(v)))
+            || voices.find(v => /^(cmn|zh-hans|zh-sg|zh-tw)(-|$)/.test(language(v)))
+            || voices.find(v => language(v) === 'zh')
+            || null;
     },
-    
-    // Speak text in Chinese
+
+    // Awaiting callers can distinguish cancellation from natural completion.
     speak(text, options = {}) {
-        return new Promise((resolve, reject) => {
-            // Cancel any current speech
-            this.stop();
-            
+        this.stop();
+        const playback = new Promise((resolve, reject) => {
+            if (!this.isSupported()) {
+                const error = new Error('Speech synthesis unavailable');
+                reject(error);
+                options.onError?.(error);
+                return;
+            }
+
             const utterance = new SpeechSynthesisUtterance(text);
-            
-            // Set voice
-            if (this.chineseVoice) {
+            utterance.lang = options.lang || 'zh-CN';
+            if (utterance.lang === 'zh-CN' && this.chineseVoice) {
                 utterance.voice = this.chineseVoice;
             }
-            
-            // Set language
-            utterance.lang = options.lang || 'zh-CN';
-            
-            // Set rate (speed)
-            var userData = StorageManager.getUserData();
-            utterance.rate = options.rate || (userData && userData.settings && userData.settings.audioSpeed) || 0.8;
-            
-            // Set pitch
-            utterance.pitch = options.pitch || 1;
-            
-            // Set volume
-            utterance.volume = options.volume || 1;
-            
-            // Event handlers
+            utterance.rate = options.rate || this.getSpeed();
+            utterance.pitch = options.pitch ?? 1;
+            utterance.volume = options.volume ?? 1;
+
             utterance.onstart = () => {
+                if (this.currentUtterance !== utterance) return;
                 this.isPlaying = true;
                 this.isPaused = false;
-                if (options.onStart) options.onStart();
+                options.onStart?.();
             };
-            
             utterance.onend = () => {
-                this.isPlaying = false;
-                this.isPaused = false;
-                this.currentUtterance = null;
-                if (options.onEnd) options.onEnd();
+                if (this.currentUtterance !== utterance) return;
+                this.clearPlayback();
                 resolve();
+                options.onEnd?.();
             };
-            
-            utterance.onerror = (event) => {
-                this.isPlaying = false;
-                this.isPaused = false;
-                this.currentUtterance = null;
-                if (options.onError) options.onError(event);
+            utterance.onerror = event => {
+                if (this.currentUtterance !== utterance) return;
+                this.clearPlayback();
                 reject(event);
+                options.onError?.(event);
             };
-            
-            // Store current utterance
+
             this.currentUtterance = utterance;
-            
-            // Speak
-            this.synth.speak(utterance);
+            this.rejectPlayback = reject;
+            try {
+                this.synth.speak(utterance);
+            } catch (error) {
+                utterance.onerror(error);
+            }
         });
+        // Most listen buttons start playback without awaiting the result.
+        playback.catch(() => {});
+        return playback;
     },
-    
-    // Stop speech
-    stop() {
-        if (this.synth.speaking) {
-            this.synth.cancel();
-        }
+
+    clearPlayback() {
         this.isPlaying = false;
         this.isPaused = false;
         this.currentUtterance = null;
+        this.rejectPlayback = null;
     },
-    
+
+    stop() {
+        this.sequenceId++;
+        const reject = this.rejectPlayback;
+        const wasPaused = this.isPaused;
+        this.clearPlayback();
+        if (reject) {
+            const error = new Error('Playback stopped');
+            error.name = 'AbortError';
+            reject(error);
+        }
+        if (reject || this.synth?.speaking) this.synth.cancel();
+        if (wasPaused) this.synth.resume();
+    },
+
+    sequenceId: 0,
+
     // Pause speech
     pause() {
-        if (this.synth.speaking && !this.isPaused) {
+        if (this.synth?.speaking && !this.isPaused) {
             this.synth.pause();
             this.isPaused = true;
         }
@@ -126,34 +125,37 @@ const AudioManager = {
         }
     },
     
-    // Speak with delay between characters
-    async speakSlow(text, charDelay = 500) {
-        for (const char of text) {
-            if (/[\u4e00-\u9fff]/.test(char)) {
-                await this.speak(char, { rate: 0.5 });
-                await this.delay(charDelay);
+    // A newer request also interrupts the silence between repetitions.
+    async playSequence(items, gap) {
+        for (let i = 0; i < items.length; i++) {
+            const { text, rate } = items[i];
+            const playback = this.speak(text, { rate });
+            const id = this.sequenceId;
+            try {
+                await playback;
+            } catch (error) {
+                if (error.name === 'AbortError') return;
+                throw error;
             }
+            if (i + 1 === items.length || id !== this.sequenceId) return;
+            await this.delay(gap);
+            if (id !== this.sequenceId) return;
         }
     },
-    
-    // Speak sentence with repetition
-    async speakWithRepetition(text, repetitions = 2, delayBetween = 1000) {
-        for (let i = 0; i < repetitions; i++) {
-            await this.speak(text);
-            if (i < repetitions - 1) {
-                await this.delay(delayBetween);
-            }
-        }
+
+    speakSlow(text, charDelay = 500) {
+        const chars = [...text].filter(char => /[\u4e00-\u9fff]/.test(char));
+        return this.playSequence(chars.map(text => ({ text, rate: 0.5 })), charDelay);
     },
-    
-    // Speak at different speeds
-    async speakAtSpeeds(text, speeds = [0.5, 0.8, 1.0]) {
-        for (const speed of speeds) {
-            await this.speak(text, { rate: speed });
-            await this.delay(500);
-        }
+
+    speakWithRepetition(text, repetitions = 2, delayBetween = 1000) {
+        return this.playSequence(Array.from({ length: repetitions }, () => ({ text })), delayBetween);
     },
-    
+
+    speakAtSpeeds(text, speeds = [0.5, 0.8, 1.0]) {
+        return this.playSequence(speeds.map(rate => ({ text, rate })), 500);
+    },
+
     // Delay helper
     delay(ms) {
         return new Promise(resolve => setTimeout(resolve, ms));
@@ -161,7 +163,7 @@ const AudioManager = {
     
     // Get available voices
     getVoices() {
-        return this.synth.getVoices();
+        return this.synth?.getVoices() || [];
     },
     
     // Set audio speed
@@ -171,13 +173,13 @@ const AudioManager = {
     
     // Get current speed
     getSpeed() {
-        var userData = StorageManager.getUserData();
+        var userData = typeof StorageManager !== 'undefined' && StorageManager.getUserData();
         return (userData && userData.settings && userData.settings.audioSpeed) || 0.8;
     },
     
     // Check if speech synthesis is supported
     isSupported() {
-        return 'speechSynthesis' in window;
+        return typeof this.synth?.speak === 'function' && typeof SpeechSynthesisUtterance === 'function';
     },
     
     // Speak English text

@@ -1,0 +1,96 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: #f7f9ff;
+  background: radial-gradient(ellipse at 50% 40%, #182332, transparent 70%), #090c12;
+  font: 16px/1.5 system-ui, sans-serif;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+a { color: inherit; text-decoration: none }
+.home { width: min(94vw, max(570px, 100svh - 120px), 900px); max-width: 100% }
+header, h1, nav span { display: flex; align-items: center }
+header { justify-content: space-between; margin: 0 4px 22px }
+h1 { margin: 0; gap: 12px; font-size: 21px; letter-spacing: -.045em }
+h1 svg { width: 21px; fill: currentColor }
+.date { font-size: 14px; color: #a4afbf; font-weight: 500 }
+nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(12px, 2vmin, 22px) }
+nav a {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  border-radius: clamp(18px, 3vmin, 32px);
+  overflow: hidden;
+  display: flex;
+  align-items: end;
+  background: #192641;
+  box-shadow: 0 14px 36px #0003;
+  transition: box-shadow .35s;
+  container-type: inline-size;
+}
+nav i, nav a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transition: background-color .35s, box-shadow .35s;
+}
+nav i {
+  background: url(../assets/destinations.png) var(--position, left top) / 200% 200%;
+  transform: scale(1.012);
+}
+nav a:nth-child(2) { --position: right top }
+nav a:nth-child(3) { --position: left bottom }
+nav a:nth-child(4) { --position: right bottom }
+nav a::after {
+  border-radius: inherit;
+  background: linear-gradient(transparent 58%, #020815b5);
+  box-shadow: inset 0 0 0 1px #ffffff30;
+}
+nav span {
+  width: 94%;
+  margin: 3%;
+  padding: 4%;
+  border-radius: 5cqw;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 7.3cqw;
+  letter-spacing: -.043em;
+  transition: background-color .35s, backdrop-filter .35s, box-shadow .35s;
+}
+nav span::after {
+  content: "";
+  width: 10cqw;
+  height: 10cqw;
+  background: #ffffff19 center / 55% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='white' stroke-width='2' fill='none'%3E%3Cpath d='M4 12h16m-7-7 7 7-7 7'/%3E%3C/svg%3E");
+  border-radius: 50%;
+  border: 1px solid #ffffff42;
+}
+nav [rel] span::after { transform: rotate(-45deg) }
+a:focus-visible { outline: 3px solid white; outline-offset: 4px }
+nav a:is(:hover, :focus-visible) { box-shadow: 0 20px 46px #0006 }
+nav i { pointer-events: none }
+nav { perspective: 1300px }
+nav span { position: relative; gap: 2cqw }
+nav span::after { flex-shrink: 0 }
+nav a:is(:hover, :focus-visible)::after { box-shadow: inset 0 0 0 1px #ffffff99 }
+nav a:is(:hover, :focus-visible) span {
+  background-color: #ffffff20;
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 0 0 1px #ffffff40, 0 8px 18px #0002;
+}
+@media (max-width: 580px) {
+  .home { width: calc(100vw - 32px) }
+  nav span { font-size: 8.5cqw; line-height: 1.15 }
+  nav span::after { flex: 0 0 12cqw; height: 12cqw }
+  nav a:last-child span { font-size: 7.6cqw }
+  h1 { font-size: 18px }
+  .date { font-size: 12px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important }
+}

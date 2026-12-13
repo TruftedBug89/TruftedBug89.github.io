@@ -2,7 +2,8 @@
   "name": "ZHI Studio — Learn Chinese",
   "short_name": "ZHI Studio",
   "description": "A fluid, offline-first Chinese learning studio for vocabulary, listening, reading, grammar, speaking, and HSK preparation.",
-  "start_url": "/",
+  "id": "/",
+  "start_url": "/chinese.html",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
@@ -68,23 +69,23 @@
   "shortcuts": [
     {
       "name": "Vocabulary",
-      "url": "/#module-vocabulary"
+      "url": "/chinese.html#module-vocabulary"
     },
     {
       "name": "Listening",
-      "url": "/#module-listening"
+      "url": "/chinese.html#module-listening"
     },
     {
       "name": "Reading",
-      "url": "/#module-reading"
+      "url": "/chinese.html#module-reading"
     },
     {
       "name": "Grammar",
-      "url": "/#module-grammar"
+      "url": "/chinese.html#module-grammar"
     },
     {
       "name": "Speaking",
-      "url": "/#module-speaking"
+      "url": "/chinese.html#module-speaking"
     }
   ]
 }

@@ -35,7 +35,8 @@ describe('11 — Manifest Validation', () => {
 
   it('start_url and scope are valid', () => {
     assert.ok(manifest.start_url.length > 0);
-    assert.ok(['/', '/index.html', './', '.'].includes(manifest.start_url) || manifest.start_url.startsWith('/'));
+    assert.equal(manifest.start_url, '/chinese.html');
+    assert.equal(manifest.scope, '/');
   });
 
   it('theme_color matches dark theme', () => {
@@ -61,8 +62,8 @@ describe('11 — Manifest Validation', () => {
     }
   });
 
-  it('index.html theme-color meta matches manifest', () => {
-    const indexContent = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+  it('chinese.html theme-color meta matches manifest', () => {
+    const indexContent = fs.readFileSync(path.join(ROOT_DIR, 'chinese.html'), 'utf8');
     const metaTheme = indexContent.match(/name="theme-color"\s+content="([^"]+)"/);
     if (metaTheme) {
       assert.equal(metaTheme[1].toLowerCase(), manifest.theme_color.toLowerCase(),

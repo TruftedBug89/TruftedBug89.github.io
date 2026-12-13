@@ -1,19 +1,19 @@
 const FocusTimer = {
-    time: 25 * 60,
+    remainingMs: 25 * 60 * 1000,
+    deadline: null,
     interval: null,
     isPlaying: false,
 
     init() {
+        if (document.getElementById('floating-timer')) return;
         this.render();
         this.setupEventListeners();
         this.makeDraggable();
     },
 
     render() {
-        if (document.getElementById('floating-timer')) return;
-
         const html = `
-            <div id="floating-timer" class="floating-timer hidden">
+            <div id="floating-timer" class="floating-timer hidden" role="group" aria-label="Focus timer">
                 <div class="timer-drag-handle" aria-hidden="true" title="Drag timer">≡</div>
                 <div class="timer-display" role="timer">
                     <span id="timer-mins">25</span>:<span id="timer-secs">00</span>
@@ -32,7 +32,7 @@ const FocusTimer = {
         const dashboardHero = document.querySelector('.neo-hero__actions');
         if (dashboardHero) {
             dashboardHero.insertAdjacentHTML('beforeend', `
-                <button class="neo-ghost-button" type="button" id="toggle-focus-timer" aria-expanded="false">
+                <button class="neo-ghost-button" type="button" id="toggle-focus-timer" aria-expanded="false" aria-controls="floating-timer">
                     ⏱️ Focus Timer
                 </button>
             `);
@@ -47,6 +47,10 @@ const FocusTimer = {
                 if (timer) {
                     const isHidden = timer.classList.toggle('hidden');
                     toggleBtn.setAttribute('aria-expanded', !isHidden);
+                    if (!isHidden) {
+                        this.keepInView();
+                        playBtn?.focus();
+                    }
                 }
             });
         }
@@ -54,14 +58,8 @@ const FocusTimer = {
         const playBtn = document.getElementById('timer-play-pause');
         if (playBtn) {
             playBtn.addEventListener('click', () => {
-                this.isPlaying = !this.isPlaying;
-                playBtn.textContent = this.isPlaying ? '⏸' : '▶';
-                playBtn.setAttribute('aria-label', this.isPlaying ? 'Pause timer' : 'Play timer');
-                if (this.isPlaying) {
-                    this.start();
-                } else {
-                    this.pause();
-                }
+                if (this.isPlaying) this.pause();
+                else this.start();
             });
         }
 
@@ -81,116 +79,96 @@ const FocusTimer = {
                     if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
                 }
                 this.pause();
-                this.isPlaying = false;
-                if(playBtn) {
-                    playBtn.textContent = '▶';
-                    playBtn.setAttribute('aria-label', 'Play timer');
-                }
+                toggleBtn?.focus();
             });
         }
     },
 
     start() {
-        if (this.interval) clearInterval(this.interval);
-        this.interval = setInterval(() => {
-            if (this.time > 0) {
-                this.time--;
-                this.updateDisplay();
-            } else {
-                this.pause();
-                this.isPlaying = false;
-                const playBtn = document.getElementById('timer-play-pause');
-                if(playBtn) {
-                    playBtn.textContent = '▶';
-                    playBtn.setAttribute('aria-label', 'Play timer');
-                }
-                Utils.playSound('success'); // Assuming there's a sound utility
-                Utils.showToast('Focus session complete!', 'success');
-            }
-        }, 1000);
+        if (this.isPlaying) return;
+        if (!this.remainingMs) this.reset();
+        this.deadline = Date.now() + this.remainingMs;
+        this.setPlaying(true);
+        this.interval = setInterval(() => this.tick(), 250);
+    },
+
+    // Reconcile delayed browser callbacks against the original finish time.
+    tick() {
+        if (!this.isPlaying) return;
+        const previous = Math.ceil(this.remainingMs / 1000);
+        this.remainingMs = Math.max(0, this.deadline - Date.now());
+        if (previous !== Math.ceil(this.remainingMs / 1000)) this.updateDisplay();
+        if (this.remainingMs === 0) {
+            this.setPlaying(false);
+            Utils.playSound('correct');
+            Utils.showToast('Focus session complete!', 'success');
+        }
+    },
+
+    setPlaying(playing) {
+        this.isPlaying = playing;
+        if (!playing) {
+            clearInterval(this.interval);
+            this.interval = null;
+            this.deadline = null;
+        }
+        const button = document.getElementById('timer-play-pause');
+        if (button) {
+            button.textContent = playing ? '⏸' : '▶';
+            button.setAttribute('aria-label', playing ? 'Pause timer' : 'Play timer');
+        }
     },
 
     pause() {
-        if (this.interval) {
-            clearInterval(this.interval);
-            this.interval = null;
-        }
+        this.tick();
+        if (this.isPlaying) this.setPlaying(false);
     },
 
     reset() {
-        this.pause();
-        this.time = 25 * 60;
-        this.isPlaying = false;
-        const playBtn = document.getElementById('timer-play-pause');
-        if(playBtn) {
-            playBtn.textContent = '▶';
-            playBtn.setAttribute('aria-label', 'Play timer');
-        }
+        this.setPlaying(false);
+        this.remainingMs = 25 * 60 * 1000;
         this.updateDisplay();
     },
 
     updateDisplay() {
-        const mins = Math.floor(this.time / 60);
-        const secs = this.time % 60;
+        const seconds = Math.ceil(this.remainingMs / 1000);
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
         const minsEl = document.getElementById('timer-mins');
         const secsEl = document.getElementById('timer-secs');
         if (minsEl) minsEl.textContent = mins.toString().padStart(2, '0');
         if (secsEl) secsEl.textContent = secs.toString().padStart(2, '0');
     },
 
+    keepInView(x, y) {
+        const timer = document.getElementById('floating-timer');
+        if (!timer || timer.classList.contains('hidden')) return;
+        if (x === undefined && !timer.style.left) return;
+        const rect = timer.getBoundingClientRect();
+        const clamp = (value, limit) => Math.max(0, Math.min(value, limit));
+        timer.style.left = clamp(x ?? rect.left, window.innerWidth - rect.width) + 'px';
+        timer.style.top = clamp(y ?? rect.top, window.innerHeight - rect.height) + 'px';
+        timer.style.bottom = timer.style.right = 'auto';
+    },
+
     makeDraggable() {
         const timer = document.getElementById('floating-timer');
-        const handle = timer.querySelector('.timer-drag-handle');
-        if (!timer || !handle) return;
+        const handle = timer?.querySelector('.timer-drag-handle');
+        if (!handle) return;
 
-        let isDragging = false;
-        let startX, startY, initialX, initialY;
-
-        handle.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            startX = e.clientX;
-            startY = e.clientY;
-
+        let offsetX, offsetY;
+        handle.addEventListener('pointerdown', event => {
+            if (!event.isPrimary || event.button !== 0) return;
             const rect = timer.getBoundingClientRect();
-            initialX = rect.left;
-            initialY = rect.top;
-
-            timer.style.position = 'fixed';
-            timer.style.margin = '0';
-            timer.style.left = initialX + 'px';
-            timer.style.top = initialY + 'px';
-            timer.style.bottom = 'auto';
-            timer.style.right = 'auto';
-
-            e.preventDefault();
+            offsetX = event.clientX - rect.left;
+            offsetY = event.clientY - rect.top;
+            handle.setPointerCapture(event.pointerId);
         });
-
-        document.addEventListener('mousemove', (e) => {
-            if (!isDragging) return;
-
-            const dx = e.clientX - startX;
-            const dy = e.clientY - startY;
-
-            let newX = initialX + dx;
-            let newY = initialY + dy;
-
-            // Keep within bounds
-            if (newX < 0) newX = 0;
-            if (newY < 0) newY = 0;
-            if (newX + timer.offsetWidth > window.innerWidth) {
-                newX = window.innerWidth - timer.offsetWidth;
-            }
-            if (newY + timer.offsetHeight > window.innerHeight) {
-                newY = window.innerHeight - timer.offsetHeight;
-            }
-
-            timer.style.left = newX + 'px';
-            timer.style.top = newY + 'px';
+        handle.addEventListener('pointermove', event => {
+            if (!handle.hasPointerCapture(event.pointerId)) return;
+            this.keepInView(event.clientX - offsetX, event.clientY - offsetY);
         });
-
-        document.addEventListener('mouseup', () => {
-            isDragging = false;
-        });
+        window.addEventListener('resize', () => this.keepInView());
     }
 };
 

@@ -93,8 +93,8 @@ describe('13 — DOM & Script Smoke', () => {
     assert.equal(debuggerCount, 0, `${debuggerCount} file(s) have debugger statements left in`);
   });
 
-  it('index.html loads scripts in dependency order (utils first)', () => {
-    const indexContent = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+  it('chinese.html loads scripts in dependency order (utils first)', () => {
+    const indexContent = fs.readFileSync(path.join(ROOT_DIR, 'chinese.html'), 'utf8');
     const scriptMatches = [...indexContent.matchAll(/src="js\/([^"]+)"/g)];
     const ordered = scriptMatches.map(m => m[1]);
 

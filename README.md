@@ -1,4 +1,8 @@
-# Chinese Master
+# TruftedBug89
+
+The home menu links to Chinese Learning, Daily AI News, GitHub and LiteBenchmarks. See [site architecture and news setup](SITE.md) for deployment, privacy limits and verification.
+
+## Chinese Master
 
 > [!NOTE]
 > **Project Status:** 🟢 **Working / Functional**  
@@ -57,7 +61,7 @@ Self-test: `mobile/?selftest=1` runs 30+ in-browser checks (data loading, questi
 
 ## Quick Start
 
-Open `index.html` in any modern browser. No build step, no server needed.
+Open the home menu and select Chinese Learning, or visit /chinese.html directly.
 
 For the best experience, serve with any static file server:
 
@@ -83,7 +87,9 @@ Zero configuration. Edit any file and refresh.
 ├── vendor/        GSAP animation library
 ├── legal/         Privacy, terms, cookie policy
 ├── tests/         Pre-production test suite (node --test)
-├── index.html     Entry point
+├── index.html     Main menu
+├── chinese.html   Learning studio
+├── news.html      Daily AI News
 ├── manifest.json  PWA manifest
 ├── sw.js          Service worker
 └── robots.txt

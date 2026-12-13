@@ -11,10 +11,10 @@ describe('10 — Asset Integrity', () => {
   let cssPaths = [];
   let dataScriptPaths = [];
 
-  it('index.html exists and is readable', () => {
-    const indexPath = path.join(ROOT_DIR, 'index.html');
+  it('chinese.html exists and is readable', () => {
+    const indexPath = path.join(ROOT_DIR, 'chinese.html');
     indexContent = fs.readFileSync(indexPath, 'utf8');
-    assert.ok(indexContent.length > 100, 'index.html too small');
+    assert.ok(indexContent.length > 100, 'chinese.html too small');
 
     const matches = indexContent.matchAll(/<script\s+src="([^"]+)"/g);
     scriptPaths = [...matches].map(m => m[1]);
@@ -27,7 +27,7 @@ describe('10 — Asset Integrity', () => {
   });
 
   it('all <script> src paths resolve to existing files', () => {
-    assert.ok(scriptPaths.length > 0, 'no script tags in index.html');
+    assert.ok(scriptPaths.length > 0, 'no script tags in chinese.html');
 
     const missing = [];
     for (const sp of scriptPaths) {
@@ -40,7 +40,7 @@ describe('10 — Asset Integrity', () => {
   });
 
   it('all <link> CSS href paths resolve to existing files', () => {
-    assert.ok(cssPaths.length > 0, 'no CSS links in index.html');
+    assert.ok(cssPaths.length > 0, 'no CSS links in chinese.html');
 
     const missing = [];
     for (const cp of cssPaths) {
@@ -53,7 +53,7 @@ describe('10 — Asset Integrity', () => {
     assert.deepEqual(missing, [], `missing CSS files:\n  ${missing.join('\n  ')}`);
   });
 
-  it('all data/ JS files referenced in index.html exist on disk', () => {
+  it('all data/ JS files referenced in chinese.html exist on disk', () => {
     const missing = [];
     for (const dp of dataScriptPaths) {
       const fullPath = path.join(ROOT_DIR, dp);
@@ -116,27 +116,27 @@ describe('10 — Asset Integrity', () => {
     assert.ok(parsed && typeof parsed === 'object');
   });
 
-  it('index.html has DOCTYPE and lang attribute', () => {
+  it('chinese.html has DOCTYPE and lang attribute', () => {
     assert.ok(indexContent.startsWith('<!DOCTYPE html>'), 'missing DOCTYPE');
     assert.ok(/<html[^>]+lang="en"/.test(indexContent), 'missing lang="en"');
   });
 
-  it('index.html has viewport meta', () => {
+  it('chinese.html has viewport meta', () => {
     assert.ok(/name="viewport"/.test(indexContent), 'missing viewport meta');
   });
 
-  it('index.html has manifest link', () => {
+  it('chinese.html has manifest link', () => {
     assert.ok(/rel="manifest"/.test(indexContent), 'missing manifest link');
   });
 
-  it('index.html has SW registration script', () => {
+  it('chinese.html has SW registration script', () => {
     assert.ok(
       /register-sw\.js/.test(indexContent) || /serviceWorker/.test(indexContent),
       'no service worker registration found'
     );
   });
 
-  it('index.html has noscript fallback', () => {
+  it('chinese.html has noscript fallback', () => {
     assert.ok(/<noscript>/.test(indexContent), 'missing <noscript> fallback');
   });
 
