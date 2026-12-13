@@ -194,26 +194,26 @@
                     <span>Canvas UI</span>
                 </div>
                 <button type="button" class="canvas-ui-btn" id="btn-canvas-toggle-mode" aria-label="Toggle Canvas Background Theme">
-                    ✨ Flow
+                    Background · Flow
                 </button>
                 <button type="button" class="canvas-ui-btn" id="btn-ai-options" aria-label="Add or Modify AI Options">
-                    🤖 AI Options
+                    Tutor settings
                 </button>
             `;
-            document.body.appendChild(controls);
+            (document.querySelector('.footer-content') || document.body).appendChild(controls);
 
             const modeBtn = controls.querySelector('#btn-canvas-toggle-mode');
             if (modeBtn) {
                 modeBtn.addEventListener('click', () => {
                     if (this.mode === 'flow') {
                         this.mode = 'ink';
-                        modeBtn.textContent = '🖌️ Ink';
+                        modeBtn.textContent = 'Background · Ink';
                     } else if (this.mode === 'ink') {
                         this.mode = 'matrix';
-                        modeBtn.textContent = '🌌 Matrix';
+                        modeBtn.textContent = 'Background · Matrix';
                     } else {
                         this.mode = 'flow';
-                        modeBtn.textContent = '✨ Flow';
+                        modeBtn.textContent = 'Background · Flow';
                     }
                 });
             }

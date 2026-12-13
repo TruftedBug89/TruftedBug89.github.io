@@ -1,5 +1,5 @@
-const VERSION = '11';
-const CACHE_NAME = 'chinese-master-v11';
+const VERSION = '12';
+const CACHE_NAME = 'chinese-master-v12';
 const LARGE_DATA_FILES = [
   'reading-mega', 'hsk-quadruple', 'reading-charmatch-extra',
   'reading-passage-extra', 'dialogues-mega', 'listening-comprehension-extra',
@@ -17,6 +17,11 @@ const PRECACHE_URLS = [
   '/assets/vocab-mastery-card.jpg',
   '/assets/culture-dialogue-bg.jpg',
   '/css/themes.css',
+  '/css/edition.css',
+  '/css/studio.css',
+  '/css/practice.css',
+  '/js/appearance.js',
+  '/assets/river-study.svg',
   '/css/modern-theme.css',
   '/css/styles.css',
   '/css/responsive.css',
@@ -104,6 +109,7 @@ const PRECACHE_URLS = [
   '/components/session-manager-ui.js',
   '/components/data-manager.js',
   '/components/mobile-tabbar.js',
+  '/components/achievements.js',
   '/components/dashboard.js',
   '/data/placement-bank.js',
   '/components/vocabulary-learner.js',

@@ -38,11 +38,11 @@
                 <div class="tone-canvas-header">
                     <div>
                         <div class="tone-canvas-title">
-                            <span>🎵 Mandarin Tone Pitch Canvas</span>
+                            <span>Mandarin tones</span>
                         </div>
                         <div class="tone-canvas-subtitle" id="tone-canvas-label">${TONES_DATA[1].name}</div>
                     </div>
-                    <button type="button" class="btn btn-secondary btn-sm" id="btn-tone-replay">🔁 Replay Tone</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-tone-replay">Replay tone</button>
                 </div>
                 <div class="tone-buttons-grid">
                     <button type="button" class="tone-btn active" data-tone="1" aria-pressed="true">

@@ -6,10 +6,10 @@ const DataManager = {
     openSettings() {
         App.showModal(`
             <div class="settings-modal" style="max-width: 400px; text-align: center;">
-                <h2 style="margin:0 0 16px; color:var(--text-primary);">⚙️ Settings</h2>
+                <h2 style="margin:0 0 16px; color:var(--text-primary);">Settings</h2>
                 <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
-                    <button type="button" class="btn btn-primary" data-cm-action="export-data" style="width: 100%;">📤 Export Data Backup</button>
-                    <button type="button" class="btn btn-secondary" data-cm-action="import-data" style="width: 100%;">📥 Import Data Backup</button>
+                    <button type="button" class="btn btn-primary" data-cm-action="export-data" style="width: 100%;">Export backup</button>
+                    <button type="button" class="btn btn-secondary" data-cm-action="import-data" style="width: 100%;">Import backup</button>
                     <button type="button" class="btn btn-secondary" data-cm-action="close-settings" style="width: 100%; margin-top: 12px;">Close</button>
                 </div>
                 <input type="file" id="import-file-input" accept=".json" aria-label="Import data backup" style="display: none;" />

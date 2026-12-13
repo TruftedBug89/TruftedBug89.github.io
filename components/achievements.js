@@ -72,8 +72,8 @@ const Achievements = {
             var tabBar = document.createElement('div');
             tabBar.className = 'achievements-tabs';
             tabBar.innerHTML =
-                '<button class="tab-btn active" data-tab="achievements" type="button">🏆 Achievements</button>' +
-                '<button class="tab-btn" data-tab="missions" type="button">📋 Missions</button>';
+                '<button class="tab-btn active" data-tab="achievements" type="button">Achievements</button>' +
+                '<button class="tab-btn" data-tab="missions" type="button">Missions</button>';
             parent.insertBefore(tabBar, grid);
 
             tabBar.addEventListener('click', function(e) {
@@ -125,13 +125,13 @@ const Achievements = {
 
         // Header summary
         let html = `
-            <div style="text-align:center; margin-bottom:24px;">
-                <h2 style="margin:0 0 6px; color:var(--text-primary);">🏆 Achievements</h2>
+            <div class="achievement-summary">
+
                 <p style="color:var(--text-secondary); margin:0;">
                     ${safeUnlocked} of ${safeTotal} unlocked · ${safePercent}%
                 </p>
                 <div style="margin: 12px auto 0; max-width: 280px; height: 6px; background: var(--bg-tertiary); border-radius: 999px; overflow: hidden;">
-                    <div id="achievement-progress-fill" style="width:0%; height:100%; background: linear-gradient(90deg, #f1c40f, #e67e22);"></div>
+                    <div id="achievement-progress-fill" style="width:0%; height:100%; background: var(--jade);"></div>
                 </div>
             </div>
         `;
@@ -139,20 +139,7 @@ const Achievements = {
         // Next achievement preview
         if (nextAchievement && nextTier) {
             html += `
-            <div class="next-achievement" style="
-                background: linear-gradient(135deg, rgba(${nextTier.color === '#a88a3e' ? '205,127,50' : nextTier.color === '#a0a0a0' ? '192,192,192' : nextTier.color === '#c9a65b' ? '255,215,0' : '229,228,226'},0.12), transparent);
-                border: 1px solid var(--glass-border);
-                border-radius: 12px;
-                padding: 14px 18px;
-                margin-bottom: 18px;
-                display: flex;
-                align-items: center;
-                gap: 14px;
-                max-width: 520px;
-                margin-left: auto;
-                margin-right: auto;
-            ">
-                <div style="font-size:32px;">${Utils.escapeHtml(nextAchievement.icon)}</div>
+            <div class="next-achievement">
                 <div style="flex:1;">
                     <div style="color:var(--text-muted); font-size:11px; text-transform: uppercase; letter-spacing: 1px;">Next Achievement ${nextTier.icon} ${nextTier.name} Tier</div>
                     <div style="color:var(--text-primary); font-weight:600; font-size:15px; margin: 2px 0;">${Utils.escapeHtml(nextAchievement.title)}</div>
@@ -195,32 +182,14 @@ const Achievements = {
             }
 
             return `
-            <div class="achievement-card ${achievement.unlocked ? '' : 'locked'}" data-achievement-id="${Utils.escapeAttr(achievement.id)}" style="
-                background: ${achievement.unlocked
-                    ? `linear-gradient(135deg, rgba(241,196,15,0.18), rgba(230,126,34,0.06))`
-                    : 'var(--bg-card)'};
-                border: 1px solid ${achievement.unlocked ? `rgba(${tier.color === '#a88a3e' ? '205,127,50' : tier.color === '#a0a0a0' ? '192,192,192' : tier.color === '#c9a65b' ? '255,215,0' : '229,228,226'},0.4)` : 'var(--glass-border)'};
-                border-radius: 16px;
-                padding: 20px;
-                text-align: center;
-                transition: transform 0.2s;
-                opacity: ${achievement.unlocked ? '1' : '0.55'};
-                filter: ${achievement.unlocked ? 'none' : 'grayscale(0.6)'};
-            ">
-                <div class="achievement-tier-label" style="
-                    font-size: 9px;
-                    text-transform: uppercase;
-                    letter-spacing: 1.5px;
-                    color: ${tier.color};
-                    margin-bottom: 4px;
-                    font-weight: 700;
-                ">${tier.icon} ${Utils.escapeHtml(tier.name)}</div>
-                <div class="achievement-icon" style="font-size:48px; margin-bottom:8px;">${safeIcon}</div>
+            <div class="achievement-card ${achievement.unlocked ? '' : 'locked'}" data-achievement-id="${Utils.escapeAttr(achievement.id)}">
+                <div class="achievement-tier-label">${Utils.escapeHtml(tier.name)}</div>
+                <div class="achievement-icon" aria-hidden="true">${safeIcon}</div>
                 <h3 style="margin:0 0 6px; color:var(--text-primary); font-size:15px;">${safeTitle}</h3>
                 <p style="margin:0 0 10px; color:var(--text-secondary); font-size:12px;">${safeDesc}</p>
                 ${achievement.unlocked
-                    ? '<span class="achievement-pill" style="display:inline-block; padding:3px 10px; border-radius:999px; background:rgba(241,196,15,0.18); color:#ffd86b; font-size:11px; font-weight:600;">✓ Unlocked</span>'
-                    : '<span class="achievement-pill locked" style="display:inline-block; padding:3px 10px; border-radius:999px; background:var(--bg-hover); color:var(--text-muted); font-size:11px; font-weight:600;">🔒 Locked</span>'
+                    ? '<span class="achievement-pill">✓ Unlocked</span>'
+                    : '<span class="achievement-pill locked">Locked</span>'
                 }
                 ${unlockDateHtml}
                 ${progressHtml}

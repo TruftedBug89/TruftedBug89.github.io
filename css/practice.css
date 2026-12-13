@@ -1,0 +1,308 @@
+/* Lesson indexes and exercise menus */
+body .neo-module-header {
+    padding: 18px 0 24px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    text-align: left;
+}
+.neo-module-header .section-kicker { font-size: 12px; }
+.neo-module-header h1 { margin: 10px 0; }
+.neo-module-header h1 span { font-family: var(--han); font-size: .82em; }
+body .exercise-type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,255px),1fr));
+    gap: 0 24px;
+}
+body .exercise-type-card, body .exercise-type-card:hover {
+    padding: 20px 12px;
+    min-height: 120px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--ink);
+    text-align: left;
+}
+body .exercise-type-card:hover { background: var(--wash); transform: translateY(-2px); }
+.exercise-type-card > span { margin-bottom: 10px; font: 500 26px var(--han); }
+.exercise-type-card strong { font-size: 17px; }
+.exercise-type-card small { font-size: 14px; }
+body .vocab-seal-banner, .easy-mode-icon, .placement-intro-icon, .placement-feature-icon { display: none; }
+body :is(.exercise-shell,.exercise-container,.activity-card,.grammar-lesson-card,
+.grammar-practice-stage,.grammar-lesson-item,.grammar-question-card,.grammar-example-item,
+.level-card,.word-card,.easy-mode-toggle,.flashcard-front,.flashcard-back,.session-complete,
+.achievement-card,.placement-intro-hero,.placement-question-card,.placement-result-hero,
+.placement-stat-item,.placement-feature,.placement-rec-item,.tone-canvas-card,.session-row) {
+    background: var(--sheet);
+    border-color: var(--line);
+    border-radius: 6px;
+    box-shadow: none;
+    color: var(--ink);
+    min-width: 0;
+}
+body .exercise-shell { max-width: 900px; margin-inline: auto; }
+body .exercise-header { flex-wrap: wrap; gap: 12px; background: transparent; }
+body .exercise-header h2, body .activity-title, body .placement-intro h1 {
+    font: 500 clamp(22px,3vw,30px)/1.3 var(--print);
+    color: var(--ink);
+}
+body :is(.exercise-progress,.exercise-score,.activity-sticky-bar .sticky-progress) { font-size: 13px; color: var(--muted); }
+body .activity-card { padding: clamp(16px,3vw,32px); gap: 18px; }
+body :is(.audio-hero,.passage-hero,.passage-card,.sentence-display,.speaking-display,
+.shadowing-display,.radical-hero,.grammar-pattern-card,.pattern-breakdown,.context-sentence,
+.dialogue-turn .dialogue-bubble,.context-hints,.dictation-answer-reveal,.session-row.active) {
+    background: var(--wash);
+    border-radius: 4px;
+    border-color: var(--line);
+    color: var(--ink);
+    box-shadow: none;
+}
+body :is(.activity-eyebrow,.grammar-question-card .q-eyebrow,.passage-hero .passage-label,
+.grammar-pattern-card .pattern-label,.grammar-level-badge,.level-card .level-number,
+.context-sentence .unknown-word,.radical-hero .radical-glyph,.grammar-lesson-number,
+.comprehension-question .q-number,.speed-timer .timer-value,.activity-card .section-title) {
+    color: var(--red);
+    background: none;
+    border: none;
+    text-shadow: none;
+    -webkit-text-fill-color: currentColor;
+}
+body :is(.grammar-lesson-info h3,.grammar-group-title,.grammar-explanation p,.common-mistakes p,
+.grammar-example-item .ex-cn,.grammar-question-card .q-cn,.breakdown-chip .bd-text,
+.passage-hero .passage-text,.passage-card .passage-body,.dialogue-turn .dialogue-text,
+.sentence-display .sentence-cn,.speaking-display .sp-cn,.shadowing-display .sh-cn,
+.radical-card .radical-char,.minimal-pair-card .pair-char,.dictation-answer-reveal .answer-cn,
+.grammar-pattern-card .pattern-text,.context-hints li,.comprehension-question .q-text,
+.level-card .level-name,.word-card-character,.flashcard-character,.flashcard-meaning,
+.session-complete h2,.browser-header h2,.vocab-header h2,.result-number,.tone-canvas-title) {
+    color: var(--ink);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    text-shadow: none;
+    overflow-wrap: anywhere;
+}
+body :is(.passage-text,.passage-body,.dialogue-text,.sentence-cn,.ex-cn,.sp-cn,.sh-cn,.q-cn) {
+    font-family: var(--han);
+    line-height: 1.85;
+    font-size: clamp(20px,2vw,26px);
+    letter-spacing: .03em;
+}
+body :is(.word-card-character,.flashcard-character,.radical-glyph,.pair-char,.wotd-character) { font-family: var(--han); }
+body .flashcard-character { font-size: clamp(38px,7vw,72px); line-height: 1.3; }
+body :is(.grammar-lesson-info p,.grammar-progress-label,.grammar-group-count,.grammar-lesson-arrow,
+.breakdown-chip .bd-label,.grammar-example-item .ex-meaning,.match-column h4,
+.passage-title small,.radical-hero .radical-meaning,.radical-card .radical-char-meaning,
+.sentence-display .sentence-meaning,.dialogue-turn .dialogue-meaning.revealed,
+.minimal-pair-card .pair-meaning,.speaking-display .sp-meaning,.shadowing-display .sh-meaning,
+.audio-hero .audio-hint,.speed-readout .speed-label,.speed-marks,.speed-timer .timer-label,
+.speaking-progress .progress-label,.dictation-counter,.tone-display .tone-number,.activity-subtitle) { color: var(--muted); }
+body :is(.grammar-example-item .ex-py,.minimal-pair-card .pair-py,.dialogue-turn .dialogue-pinyin,
+.passage-card .passage-pinyin,.passage-hero .passage-pinyin,.speaking-display .sp-py,
+.shadowing-display .sh-py,.dictation-answer-reveal .answer-py,.tone-display .tone-number.active,
+.radical-hero .radical-name,.match-progress .match-count,.flashcard-pinyin) { color: var(--jade); }
+
+/* Choice controls, answers and feedback */
+body :is(.btn,.icon-btn,.back-btn,.neo-ghost-button,.grammar-chip,.grammar-toggle-btn,
+.grammar-sort-select,.speed-preset,.ai-model-chip,.rating-btn,.hint-chip,.breakdown-chip,
+.placement-option,.listening-option,.minimal-pair-card,.sentence-option,.context-option,
+.passage-option,.grammar-option,.match-item,.radical-card,.modal-close) {
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    color: var(--ink);
+    box-shadow: none;
+    text-shadow: none;
+}
+body :is(.btn,.back-btn,.neo-ghost-button,.grammar-chip,.grammar-toggle-btn,.speed-preset,.modal-close) {
+    min-height: 44px;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+body :is(.placement-option,.listening-option,.sentence-option,.context-option,
+.passage-option,.grammar-option,.match-item,.minimal-pair-card) {
+    min-height: 52px;
+    font-size: 17px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+body :is(.placement-option-letter,.listening-option .option-letter,.dialogue-turn .dialogue-avatar) {
+    color: var(--muted);
+    background: var(--wash);
+    border-radius: 4px;
+}
+body :is(.btn-secondary,.neo-ghost-button,.back-btn,.grammar-lesson-item,.level-card,.word-card,
+.placement-option,.listening-option,.minimal-pair-card,.sentence-option,.context-option,
+.passage-option,.grammar-option,.match-item,.rating-btn,.grammar-chip,.grammar-toggle-btn):hover {
+    color: var(--ink);
+    background: var(--wash);
+    border-color: var(--jade);
+    box-shadow: none;
+}
+body :is(.btn.btn-primary,.audio-hero .audio-btn,.placement-start-btn,.cm-consent__btn--primary,
+.btn-danger,.btn.btn-success,#ai-tutor-panel .ai-send) {
+    background: var(--seal);
+    color: white;
+    border-color: transparent;
+    box-shadow: none;
+    animation: none;
+}
+body :is(.btn.btn-primary,.placement-start-btn,.audio-hero .audio-btn):hover { background: #882e22; }
+body :is(.btn.btn-success,.grammar-chip.active,.grammar-toggle-btn.active,.speed-preset.active,
+.ai-config-card .ai-model-chip.active,.match-item.selected,.level-card.selected,.level-card.selected:hover) {
+    background: var(--wash);
+    border-color: var(--jade);
+    color: var(--jade);
+    box-shadow: inset 3px 0 var(--jade);
+}
+body .module :is(.correct,.matched,.placement-feedback-correct,.rating-5,.answer-feedback.close) {
+    color: var(--jade);
+    border-color: var(--jade);
+    background: color-mix(in srgb,var(--jade) 10%,var(--sheet));
+}
+body .module :is(.incorrect,.wrong,.placement-feedback-incorrect,.rating-1) {
+    color: var(--red);
+    border-color: var(--red);
+    background: color-mix(in srgb,var(--red) 10%,var(--sheet));
+}
+body .module :is(.correct,.incorrect) :is(.option-letter,.placement-option-letter) {
+    background: var(--sheet);
+    color: inherit;
+}
+body .module .rating-2 { color: var(--gold); }
+body .activity-sticky-bar { background: var(--sheet); border-color: var(--line); box-shadow: 0 -2px 6px #0001; }
+
+/* Overlays, profile, preferences and tutor */
+body :is(.modal-overlay,.sheet-backdrop) { background: rgb(12 21 18 / .57); backdrop-filter: blur(3px); }
+body :is(.modal-content,.toast,.sheet-panel,.cn-tooltip,.floating-timer,
+.cm-consent__config,.ai-config-card,#ai-tutor-panel,#ai-tutor-handle) {
+    color: var(--ink);
+    background: var(--sheet);
+    border-color: var(--line);
+    border-radius: 8px;
+    box-shadow: 0 10px 36px #0002;
+}
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select:not(.appearance),
+.ai-config-card .ai-field select,.ai-config-card .ai-field select option,#ai-tutor-panel .ai-input) {
+    background: var(--sheet);
+    color: var(--ink);
+    border: 1px solid var(--faint);
+    border-radius: 4px;
+    font-size: 16px;
+    max-width: 100%;
+}
+body input::placeholder, body textarea::placeholder { color: var(--faint); opacity: 1; }
+body .modal-content [style*="color:rgba(255"], body .completion-score { color: var(--muted) !important; }
+body .ai-config-card :is(h2,.ai-config-sub,.ai-field label,.ai-field .ai-hint,.ai-privacy,.ai-privacy b),
+body #ai-tutor-panel :is(.ai-title small,.ai-empty,.ai-loading,.ai-icon-btn,.ai-context b) { color: var(--muted); }
+body #ai-tutor-panel :is(.ai-msg,.ai-context,.ai-header,.ai-footer), body .ai-config-card .ai-privacy {
+    background: var(--wash);
+    color: var(--ink);
+}
+body .canvas-ui-controls, body .canvas-ui-controls:hover {
+    position: static;
+    background: none;
+    padding: 0;
+    transform: none;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+body .canvas-ui-badge { display: none; }
+body .canvas-ui-controls .canvas-ui-btn {
+    background: none;
+    border: 0;
+    min-height: 44px;
+    color: var(--jade);
+    font-size: 13px;
+}
+.footer-content { flex-wrap: wrap; }
+@media (max-width: 640px) {
+    body .exercise-shell > :is(#listening-content,#reading-content,#speaking-content) { padding: 0; }
+    body .exercise-header { padding: 12px; }
+    body .exercise-type-card { min-height: 0; padding: 14px 0; }
+    body .exercise-type-card > span { float: left; width: 68px; margin: 0; font-size: 22px; }
+    body .exercise-type-card small { margin-left: 68px; }
+    body .level-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    body .easy-mode-label, body .grammar-controls, body .rating-grid { flex-wrap: wrap; }
+    body .activity-sticky-bar { flex-wrap: wrap; gap: 6px; padding: 8px; }
+    body .modal-content { max-height: 88dvh; overflow-y: auto; padding: 20px; }
+    body .modal-content .activity-card { padding: 10px 0; }
+}
+
+#vocabulary-learner, body .placement-test, body .placement-intro, body .grammar-controls, body .vocab-header {
+    background: transparent;
+    border: 0;
+    padding-inline: 0;
+    box-shadow: none;
+}
+body .placement-intro, body .placement-test { padding-top: 0; }
+body .tone-canvas-card::before { content: none; }
+body .tone-canvas-subtitle { color: var(--muted); }
+body .tone-buttons-grid .tone-btn[data-tone] {
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    color: var(--ink);
+    box-shadow: none;
+}
+body .tone-buttons-grid .tone-btn[data-tone]:is(.active,:hover) {
+    background: var(--wash);
+    border-color: var(--jade);
+    color: var(--jade);
+}
+body .tone-btn__label { opacity: 1; }
+body .tone-canvas-view { background: #25322f; }
+@media (max-width: 520px) {
+    body .tone-buttons-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    body .tone-canvas-header { flex-wrap: wrap; }
+}
+
+/* Milestones share the grid with two full-width summaries. */
+#achievements-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)) !important; }
+.achievement-summary, .next-achievement { grid-column: 1 / -1; }
+.achievement-summary { text-align: center; margin: 8px 0; }
+.next-achievement {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px;
+    background: var(--wash);
+    border-left: 3px solid var(--jade);
+}
+.achievements-tabs .tab-btn { border-radius: 4px; min-height: 44px; }
+#achievements-grid .achievement-card {
+    border: 1px solid var(--line);
+    padding: 18px;
+    text-align: center;
+    filter: none;
+    overflow-wrap: anywhere;
+}
+#achievements-grid .achievement-card.locked { background: transparent; opacity: 1; }
+.achievement-tier-label { color: var(--faint); font-size: 13px; }
+.achievement-icon { font-size: 24px; margin: 8px 0; }
+.achievement-pill { color: var(--jade); font-weight: 600; font-size: 13px; }
+.achievement-pill.locked { color: var(--faint); }
+@media (max-width: 520px) {
+    #achievements-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+    body .achievements-tabs { flex-wrap: wrap; }
+}
+
+.study-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.study-heading label { color: var(--muted); font-size: 13px; }
+body .session-modal .session-info { margin: 0; text-align: left; }
+body .session-modal .session-name { color: var(--ink); overflow-wrap: anywhere; }
+body .session-modal .session-meta { font-size: 12px; }
+body .session-modal .badge-active { color: var(--jade); background: transparent; }
+body :is(.settings-modal,.session-modal) h2 { font: 500 26px var(--print); }
+body .settings-modal { margin-inline: auto; }
+body .settings-modal .btn { justify-content: center; text-align: center; }
+body .session-modal .session-row { align-items: flex-start; flex-wrap: wrap; }
+@media (max-width: 640px) {
+    body .session-modal .session-info { flex-basis: 100%; }
+    body .session-modal .session-actions { justify-content: flex-start; }
+    body .modal-content .modal-close { width: 40px; min-height: 40px; height: 40px; top: 8px; right: 8px; }
+}

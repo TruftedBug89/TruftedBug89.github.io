@@ -32,13 +32,13 @@ const SessionManagerUI = {
 
  App.showModal(`
  <div class="session-modal">
- <h2 style="margin:0 0 6px; color:var(--text-primary);">👤 Switch learner</h2>
+ <h2 style="margin:0 0 6px; color:var(--text-primary);">Switch learner</h2>
  <p style="color:var(--text-secondary); margin:0 0 18px; font-size:13px;">
  Each learner has their own progress, XP, streaks and SRS state on this device.
  </p>
  <div class="session-list">${list}</div>
  <div style="display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;">
- <button type="button" class="btn btn-primary" data-cm-action="new">➕ New learner</button>
+ <button type="button" class="btn btn-primary" data-cm-action="new">New learner</button>
  <button type="button" class="btn btn-secondary" data-cm-action="close">Close</button>
  </div>
  </div>

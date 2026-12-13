@@ -33,7 +33,7 @@ const FocusTimer = {
         if (dashboardHero) {
             dashboardHero.insertAdjacentHTML('beforeend', `
                 <button class="neo-ghost-button" type="button" id="toggle-focus-timer" aria-expanded="false" aria-controls="floating-timer">
-                    ⏱️ Focus Timer
+                    Focus timer
                 </button>
             `);
         }

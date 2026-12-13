@@ -4,6 +4,8 @@ The root menu in `index.html` uses four ordinary links. Its background image is 
 
 The Chinese studio lives at `chinese.html`. Phones use `mobile/`, and the desktop PWA keeps its root identity. The vocabulary module loads four independent scripts that attach level selection, card rendering, review and word browsing to the same learner object. They can arrive in any order. Review uses the existing SM-2 decks and leaves completed decks intact.
 
+Both study pages load `css/edition.css` for shared colors and typography. Desktop uses `css/studio.css` and `css/practice.css` for layout and exercises. The standalone phone layout uses `mobile/edition.css`. Both pages load `js/appearance.js` early to apply the system theme or the saved `zhi.appearance` preference independently of study progress. When updating shared assets, refresh both service worker caches.
+
 ## Connect Daily AI News
 
 1. Get an API key from the [TwexAPI dashboard](https://twexapi.io/dashboard). Review [credit pricing](https://docs.twexapi.io/guides/pricing). A public X profile is required. No X password or session cookie is needed.

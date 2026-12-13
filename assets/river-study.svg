@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" fill="#466a61">
+  <title>River under the mountains</title>
+  <circle cx="305" cy="65" r="37" fill="#bf4934"/>
+  <path opacity=".18" d="M5 148Q64 133 102 96L129 75 140 78 175 40 183 43 198 30 242 80 255 76 274 98 321 126 391 141Z"/>
+  <path opacity=".32" d="M22 150L79 127 92 126 136 101 151 102 184 73 202 86 220 83 255 118 282 122 313 139Z"/>
+  <path opacity=".55" d="M174 151Q226 144 262 127L281 112 293 115 320 88 332 92 358 67 371 74 395 105 437 149Z"/>
+  <path opacity=".84" d="M255 161L304 145 315 134 335 128 348 119 365 123 387 111 401 124 429 134 440 159Z"/>
+  <path d="M0 164L44 148 61 147 76 139 96 138 119 146 136 147 173 162Z"/>
+  <path id="pine" d="M69 147l2-48 2 48zm2-56-9 19 6-1-11 13 10-1-17 14 21-4 19 3-15-13 9 2-10-15 6 3z"/>
+  <use href="#pine" transform="translate(48 29) scale(.8)"/>
+  <use href="#pine" transform="translate(346 44) scale(.58)"/>
+  <use href="#pine" transform="translate(325 61) scale(.45)"/>
+  <path opacity=".6" d="M15 171l136-1 48 2zm74 9 62-2 34 2zm157-12 155-2-32 3zm-12 20 104-2-23 3zm-108 10 101-1-30 2z"/>
+  <path d="M194 176q25 5 49-2l-9 7h-31zm18 0 5-10h8l6 10z"/>
+  <path d="M93 60q8-1 13 5 3-7 12-9m4-13q5 0 9 4 3-6 10-6" fill="none" stroke="#466a61" stroke-width="2"/>
+</svg>

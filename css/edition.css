@@ -1,0 +1,60 @@
+/* Shared paper, ink and seal colors. Both clients use the same appearance setting. */
+:root {
+    color-scheme: light;
+    --paper: #f6f3eb;
+    --sheet: #fffdf7;
+    --wash: #eae8de;
+    --ink: #202c29;
+    --muted: #465854;
+    --faint: #606963;
+    --line: #d3d3c7;
+    --red: #a43828;
+    --jade: #236657;
+    --gold: #825416;
+    --seal: #a43828;
+    --print: Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+    --han: "Noto Serif SC", "Songti SC", STSong, SimSun, serif;
+    --body: "Manrope", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+:root[data-edition="dark"] {
+    color-scheme: dark;
+    --paper: #161d1c;
+    --sheet: #202a28;
+    --wash: #2b3734;
+    --ink: #f4efdf;
+    --muted: #c4cdc5;
+    --faint: #a6b3ab;
+    --line: #414e49;
+    --red: #ff9986;
+    --jade: #8ed3b9;
+    --gold: #e7c186;
+    --seal: #b54130;
+}
+html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    letter-spacing: normal;
+    accent-color: var(--jade);
+    scrollbar-color: var(--faint) var(--paper);
+}
+body select.appearance {
+    min-height: 44px;
+    background: transparent;
+    border: 0;
+    padding: 0 2px;
+    font: 600 13px var(--body);
+    color: var(--jade);
+    cursor: pointer;
+}
+body .appearance:hover { text-decoration: underline; }
+body :focus-visible { outline: 2px solid var(--jade) !important; outline-offset: 3px; }
+::selection { color: var(--paper); background: var(--jade); }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

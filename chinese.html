@@ -59,17 +59,13 @@
     <link rel="stylesheet" href="css/pinyin-toggle.css"><link rel="stylesheet" href="css/placement-test.css">
     <link rel="stylesheet" href="css/loading.css"><link rel="stylesheet" href="css/future-ui.css">
     <link rel="stylesheet" href="css/ai-tutor.css"><link rel="stylesheet" href="css/canvas-ui.css">
+    <link rel="stylesheet" href="css/edition.css">
+    <link rel="stylesheet" href="css/studio.css">
+    <link rel="stylesheet" href="css/practice.css">
 </head>
-<body class="theme-dark">
+<body>
+    <script src="js/appearance.js"></script>
     <a class="skip-to-content" href="#main-content">Skip to learning studio</a>
-    <div class="future-scene" aria-hidden="true">
-        <div class="future-grid"></div>
-        <div class="future-orb future-orb--red"></div>
-        <div class="future-orb future-orb--jade"></div>
-        <div class="future-orb future-orb--violet"></div>
-        <div class="future-sigil future-sigil--one">学</div>
-        <div class="future-sigil future-sigil--two">知</div>
-    </div>
     <div id="loading-screen" class="loading-screen" aria-hidden="true">
         <div class="loader-seal">
             <span>知</span>
@@ -78,7 +74,7 @@
         <div class="loading-logo" aria-label="Zhi Studio">
             <span class="chinese-char">中</span><span class="chinese-char">文</span><span class="chinese-char">大</span><span class="chinese-char">师</span>
         </div>
-        <p class="loading-subtitle">Initializing your language studio</p>
+        <p class="loading-subtitle">Opening your notebook</p>
         <div class="loading-bar-track" aria-hidden="true">
             <div class="loading-bar-fill" id="ink-loading-fill"></div>
         </div>
@@ -89,10 +85,10 @@
     <div id="app">
         <nav id="main-nav" class="main-nav" aria-label="Main navigation"></nav>
         <main id="main-content" class="main-content">
-            <section id="module-dashboard" class="module active" role="tabpanel" aria-label="Command center">
+            <section id="module-dashboard" class="module active" role="tabpanel" aria-label="Study dashboard">
                 <div class="dashboard-hero neo-hero">
                     <div class="neo-hero__copy">
-                        <a class="eyebrow" href="./" aria-label="Back to main menu">&#8592; Main menu</a><div class="eyebrow"><span class="eyebrow__pulse"></span><span data-i18n="dashboard.os_online">YOUR LANGUAGE OS · ONLINE</span></div>
+                        <div class="study-heading"><a class="eyebrow" href="./" aria-label="Back to main menu">&#8592; Main menu</a><label>Theme <select class="appearance" aria-label="Color theme" title="Color theme"><option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
                         <div class="greeting-row">
                             <h1 class="greeting" id="greeting" data-i18n="dashboard.welcome_back">你好 · Welcome back</h1>
                             <span class="greeting-emoji" aria-hidden="true">✦</span>
@@ -100,20 +96,12 @@
                         <p class="greeting-subtitle" id="hero-subtitle" data-i18n="dashboard.subtitle">A little momentum becomes fluency. Let’s make today count.</p>
                         <div class="neo-hero__actions">
                             <button class="btn btn-primary neo-launch" type="button" data-quick-start="vocab-review">
-                                <span>Start focus session</span><b aria-hidden="true">→</b>
+                                <span>Review words</span><b aria-hidden="true">→</b>
                             </button>
-                            <button class="neo-ghost-button" type="button" data-quick-start="placement-test">Calibrate level <span aria-hidden="true">↗</span></button>
+                            <button class="neo-ghost-button" type="button" data-quick-start="placement-test">Placement test <span aria-hidden="true">↗</span></button>
                         </div>
                     </div>
-                    <div class="neo-radar" aria-label="Learning signal">
-                        <div class="neo-radar__rings"></div>
-                        <div class="neo-radar__sweep"></div>
-                        <div class="neo-radar__core"><span lang="zh">学</span><small>LEARN</small></div>
-                        <span class="neo-radar__dot neo-radar__dot--one"></span>
-                        <span class="neo-radar__dot neo-radar__dot--two"></span>
-                        <span class="neo-radar__dot neo-radar__dot--three"></span>
-                        <div class="neo-radar__label">FLUENCY<br>VECTOR</div>
-                    </div>
+                    <div class="neo-radar" aria-hidden="true"><img src="assets/river-study.svg" alt=""></div>
                     <div class="hero-metrics">
                         <div class="hero-metric">
                             <span class="hero-metric-icon">🔥</span>
@@ -154,7 +142,7 @@
                         <span class="stats-card__node">03</span>
                         <div class="stats-icon">读</div>
                         <strong class="stats-value" id="reading-completed">0</strong>
-                        <span class="stats-label">reading missions</span>
+                        <span class="stats-label">reading exercises</span>
                         <span class="stats-trend neutral" id="trend-reading">-</span>
                     </article>
                     <article class="stats-card stats-card--xp">
@@ -165,48 +153,38 @@
                         <span class="stats-trend neutral" id="trend-xp">-</span>
                     </article>
                 </section>
-                <section class="neo-section" id="canvas-interactive-studio">
-                    <div class="visual-showcase-card">
-                        <img src="assets/hero-zen-studio.jpg" alt="Cyber Zen Calligraphy Studio" class="visual-showcase-img">
-                        <div class="visual-showcase-overlay">
-                            <span class="visual-showcase-tag">✨ CYBER ZEN STUDIO</span>
-                            <h2 class="visual-showcase-title">Interactive Chinese Learning Environment</h2>
-                            <p class="visual-showcase-desc">60fps HTML-in-Canvas particle dynamics, audio tone contour graph, and stroke order drawing studio.</p>
-                        </div>
-                    </div>
-                    <div id="tone-canvas-mount"></div>
-                </section>
+
                 <section class="neo-section neo-launchpad">
                     <div class="dashboard-section-header">
                         <div>
-                            <span class="section-kicker">SELECT A PATH</span>
-                            <h2>Today’s launchpad</h2>
+                            <span class="section-kicker">练习</span>
+                            <h2>Quick practice</h2>
                         </div>
                         <span class="section-index">01 / 05</span>
                     </div>
                     <div class="action-cards">
                         <button type="button" class="action-card action-card--listening" data-action="listening-challenge">
                             <span class="action-card__number">01</span><span class="action-icon">耳</span>
-                            <span><strong>Listen</strong><small>Decode real sounds</small></span><b aria-hidden="true">→</b>
+                            <span><strong>Listen</strong><small>Listening drills</small></span><b aria-hidden="true">→</b>
                         </button>
                         <button type="button" class="action-card action-card--vocab" data-action="vocab-review">
                             <span class="action-card__number">02</span><span class="action-icon">字</span>
-                            <span><strong>Recall</strong><small>Train your memory</small></span><b aria-hidden="true">→</b>
+                            <span><strong>Recall</strong><small>Review words</small></span><b aria-hidden="true">→</b>
                         </button>
                         <button type="button" class="action-card action-card--reading" data-action="reading-quiz">
                             <span class="action-card__number">03</span><span class="action-icon">文</span>
-                            <span><strong>Read</strong><small>Meet Chinese in context</small></span><b aria-hidden="true">→</b>
+                            <span><strong>Read</strong><small>Reading quiz</small></span><b aria-hidden="true">→</b>
                         </button>
                         <button type="button" class="action-card action-card--grammar" data-action="grammar-practice">
                             <span class="action-card__number">04</span><span class="action-icon">构</span>
-                            <span><strong>Build</strong><small>Make patterns instinctive</small></span><b aria-hidden="true">→</b>
+                            <span><strong>Build</strong><small>Grammar practice</small></span><b aria-hidden="true">→</b>
                         </button>
                     </div>
                 </section>
                 <div class="neo-dashboard-columns">
                     <section class="neo-panel neo-panel--goal">
                         <div class="dashboard-section-header">
-                            <div><span class="section-kicker">DAILY SIGNAL</span><h2>Keep the signal alive</h2></div>
+                            <div><span class="section-kicker">今日</span><h2>Daily goals</h2></div>
                             <span class="live-tag">LIVE</span>
                         </div>
                         <div class="daily-goal-section">
@@ -227,28 +205,28 @@
                     </section>
                     <section class="neo-panel neo-panel--review smart-review-section">
                         <div class="dashboard-section-header">
-                            <div><span class="section-kicker">MEMORY ENGINE</span><h2>Smart review</h2></div>
+                            <div><span class="section-kicker">复习</span><h2>Spaced review</h2></div>
                             <span class="section-index">SRS</span>
                         </div>
-                        <p class="panel-copy">Your spaced repetition queue is ready when you are.</p>
+                        <p class="panel-copy">Review words as they come due.</p>
                         <div id="review-stats" class="review-stats-grid"></div>
                         <div class="panel-actions">
-                            <button type="button" class="btn btn-primary" id="start-smart-review">Launch review <span aria-hidden="true">→</span></button>
-                            <button type="button" class="btn btn-secondary" id="view-mistakes">Inspect weak spots</button>
+                            <button type="button" class="btn btn-primary" id="start-smart-review">Start review <span aria-hidden="true">→</span></button>
+                            <button type="button" class="btn btn-secondary" id="view-mistakes">Review mistakes</button>
                         </div>
                     </section>
                 </div>
                 <div class="neo-dashboard-columns neo-dashboard-columns--wide">
                     <section class="neo-panel skills-overview">
                         <div class="dashboard-section-header">
-                            <div><span class="section-kicker">NEURAL MAP</span><h2>Your learning signal</h2></div>
+                            <div><span class="section-kicker">技能</span><h2>Skills</h2></div>
                             <span class="section-index">02 / 05</span>
                         </div>
                         <div id="skills-content" class="skills-content"></div>
                     </section>
                     <section class="neo-panel weekly-chart-section">
                         <div class="dashboard-section-header">
-                            <div><span class="section-kicker">SEVEN DAY ARC</span><h2>Weekly momentum</h2></div>
+                            <div><span class="section-kicker">本周</span><h2>This week</h2></div>
                             <span class="section-index">XP</span>
                         </div>
                         <div class="weekly-chart-wrap">
@@ -257,7 +235,7 @@
                         </div>
                         <!-- Heatmap Section -->
                         <div class="dashboard-section-header" style="margin-top: 24px;">
-                            <div><span class="section-kicker">ACTIVITY GRAPH</span><h2>30-Day Heatmap</h2></div>
+                            <div><span class="section-kicker">记录</span><h2>Last 30 days</h2></div>
                             <span class="section-index">DAYS</span>
                         </div>
                         <div class="heatmap-wrap" style="padding-top: 12px; overflow-x: auto;">
@@ -274,9 +252,13 @@
                         </div>
                     </section>
                 </div>
+                <section class="neo-section" id="canvas-interactive-studio">
+
+                    <div id="tone-canvas-mount"></div>
+                </section>
                 <section class="neo-section neo-operations">
                     <div class="dashboard-section-header">
-                        <div><span class="section-kicker">MISSION CONTROL</span><h2>Stay in the flow</h2></div>
+                        <div><span class="section-kicker">任务</span><h2>Daily challenges</h2></div>
                         <span class="section-index">03 / 05</span>
                     </div>
                     <div class="neo-operations__grid">
@@ -288,7 +270,7 @@
                 <div class="neo-dashboard-columns neo-dashboard-columns--wide">
                     <section class="neo-panel recent-activity">
                         <div class="dashboard-section-header">
-                            <div><span class="section-kicker">FLIGHT LOG</span><h2>Recent activity</h2></div>
+                            <div><span class="section-kicker">日志</span><h2>Recent activity</h2></div>
                             <span class="section-index">NOW</span>
                         </div>
                         <div id="activity-list" class="activity-list"></div>
@@ -301,18 +283,18 @@
             </section>
             <section id="module-listening" class="module" role="tabpanel" aria-label="Listening practice" hidden>
                 <div id="listening-menu">
-                    <header class="module-header neo-module-header"><span class="section-kicker">01 · AUDIO LAB</span><h1>Train your ear<span>听</span></h1><p class="module-subtitle">Build a feel for natural Chinese, one signal at a time.</p></header>
+                    <header class="module-header neo-module-header"><span class="section-kicker">01 · LISTENING</span><h1>Listening<span>听</span></h1><p class="module-subtitle">Listen for tones, words and meaning in conversation.</p></header>
                     <div class="exercise-type-grid">
                         <button class="exercise-type-card" data-type="dictation" type="button"><span>听写</span><strong>Dictation</strong><small>Turn sound into characters</small></button>
                         <button class="exercise-type-card" data-type="comprehension" type="button"><span>理解</span><strong>Comprehension</strong><small>Catch the meaning</small></button>
                         <button class="exercise-type-card" data-type="minimal-pairs" type="button"><span>声调</span><strong>Minimal pairs</strong><small>Hear the tonal difference</small></button>
-                        <button class="exercise-type-card" data-type="dialogue" type="button"><span>对话</span><strong>Dialogue lab</strong><small>Follow a real exchange</small></button>
+                        <button class="exercise-type-card" data-type="dialogue" type="button"><span>对话</span><strong>Dialogue</strong><small>Follow a real exchange</small></button>
                         <button class="exercise-type-card" data-type="speed-listening" type="button"><span>速度</span><strong>Speed run</strong><small>Understand at pace</small></button>
-                        <button class="exercise-type-card" data-type="shadowing" type="button"><span>跟读</span><strong>Shadowing</strong><small>Listen, mimic, embody</small></button>
+                        <button class="exercise-type-card" data-type="shadowing" type="button"><span>跟读</span><strong>Shadowing</strong><small>Repeat after the speaker</small></button>
                     </div>
                 </div>
                 <div id="listening-exercise" class="exercise-shell hidden">
-                    <div class="exercise-header"><button type="button" class="back-btn" data-back="listening-menu"><span aria-hidden="true">←</span> Lab menu</button><div><span class="section-kicker">AUDIO LAB</span><h2 id="listening-title">Listening Exercise</h2></div><div class="exercise-score">XP <b id="listening-score">0</b></div></div>
+                    <div class="exercise-header"><button type="button" class="back-btn" data-back="listening-menu"><span aria-hidden="true">←</span> Exercises</button><div><span class="section-kicker">LISTENING</span><h2 id="listening-title">Listening Exercise</h2></div><div class="exercise-score">XP <b id="listening-score">0</b></div></div>
                     <div class="exercise-progress"><span><b id="listening-current">1</b> / <b id="listening-total">10</b></span><div class="progress-dots"></div></div>
                     <div id="listening-content"></div>
                     <div class="activity-sticky-bar" id="listening-sticky-bar" hidden>
@@ -328,15 +310,8 @@
             </section>
             <section id="module-reading" class="module" role="tabpanel" aria-label="Reading practice" hidden>
                 <div id="reading-menu">
-                    <header class="module-header neo-module-header"><span class="section-kicker">02 · TEXT LAB</span><h1>Read the signal<span>读</span></h1><p class="module-subtitle">Go from characters to ideas with guided, high-context practice.</p></header>
-                    <div class="visual-showcase-card">
-                        <img src="assets/culture-dialogue-bg.jpg" alt="Cultural Bamboo Moon Gate" class="visual-showcase-img">
-                        <div class="visual-showcase-overlay">
-                            <span class="visual-showcase-tag">🎋 CULTURAL LANDSCAPE</span>
-                            <h2 class="visual-showcase-title">High-Context Reading & Dialogue Scenarios</h2>
-                            <p class="visual-showcase-desc">Immerse yourself in native passages, radical breakdown labs, and speed reading drills.</p>
-                        </div>
-                    </div>
+                    <header class="module-header neo-module-header"><span class="section-kicker">02 · READING</span><h1>Reading<span>读</span></h1><p class="module-subtitle">Explore characters, sentences and short passages.</p></header>
+
                     <div class="exercise-type-grid">
                         <button class="exercise-type-card" data-type="character-match" type="button"><span>字形</span><strong>Character match</strong><small>Match form and meaning</small></button>
                         <button class="exercise-type-card" data-type="sentence-complete" type="button"><span>句子</span><strong>Finish a sentence</strong><small>Read through context</small></button>
@@ -350,7 +325,7 @@
                     </div>
                 </div>
                 <div id="reading-exercise" class="exercise-shell hidden">
-                    <div class="exercise-header"><button type="button" class="back-btn" data-back="reading-menu"><span aria-hidden="true">←</span> Text lab</button><div><span class="section-kicker">TEXT LAB</span><h2 id="reading-title">Reading Exercise</h2></div><div class="exercise-score">XP <b id="reading-score">0</b></div></div>
+                    <div class="exercise-header"><button type="button" class="back-btn" data-back="reading-menu"><span aria-hidden="true">←</span> Text lab</button><div><span class="section-kicker">READING</span><h2 id="reading-title">Reading Exercise</h2></div><div class="exercise-score">XP <b id="reading-score">0</b></div></div>
                     <div class="exercise-progress"><span><b id="reading-current">1</b> / <b id="reading-total">10</b></span><div class="progress-dots"></div></div>
                     <div id="reading-content"></div>
                     <div class="activity-sticky-bar" id="reading-sticky-bar" hidden>
@@ -366,7 +341,7 @@
             </section>
             <section id="module-grammar" class="module" role="tabpanel" aria-label="Grammar practice" hidden>
                 <div id="grammar-menu">
-                    <header class="module-header neo-module-header"><span class="section-kicker">03 · PATTERN LAB</span><h1>Build the structure<span>构</span></h1><p class="module-subtitle">Turn grammar patterns into reflex, not rules to memorize.</p></header>
+                    <header class="module-header neo-module-header"><span class="section-kicker">03 · GRAMMAR</span><h1>Grammar<span>构</span></h1><p class="module-subtitle">Study a sentence pattern, then try it in context.</p></header>
                     <div id="grammar-progress" class="grammar-progress"></div>
                     <div class="grammar-controls">
                         <input id="grammar-search" type="search" placeholder="Search a grammar pattern" aria-label="Search grammar patterns">
@@ -377,7 +352,7 @@
                     <p id="grammar-no-results" class="hidden">No grammar patterns match that search yet.</p>
                 </div>
                 <div id="grammar-lesson" class="exercise-shell hidden">
-                    <div class="exercise-header"><button type="button" class="back-btn" data-back="grammar-menu"><span aria-hidden="true">←</span> Pattern lab</button><div><span class="section-kicker">PATTERN LAB</span><h2 id="grammar-lesson-title">Pattern</h2></div></div>
+                    <div class="exercise-header"><button type="button" class="back-btn" data-back="grammar-menu"><span aria-hidden="true">←</span> Pattern lab</button><div><span class="section-kicker">GRAMMAR</span><h2 id="grammar-lesson-title">Pattern</h2></div></div>
                     <div id="grammar-content" style="padding:20px;"></div>
                 </div>
                 <div id="grammar-practice" class="hidden">
@@ -396,7 +371,7 @@
             </section>
             <section id="module-speaking" class="module" role="tabpanel" aria-label="Speaking practice" hidden>
                 <div id="speaking-menu">
-                    <header class="module-header neo-module-header"><span class="section-kicker">04 · VOICE LAB</span><h1>Make it yours<span>说</span></h1><p class="module-subtitle">Practice the rhythm, tone, and confidence of real speech.</p></header>
+                    <header class="module-header neo-module-header"><span class="section-kicker">04 · SPEAKING</span><h1>Speaking<span>说</span></h1><p class="module-subtitle">Practice pronunciation, rhythm and tone.</p></header>
                     <div class="exercise-type-grid">
                         <button class="exercise-type-card" data-type="pronunciation" type="button"><span>发音</span><strong>Pronunciation</strong><small>Shape a clean sound</small></button>
                         <button class="exercise-type-card" data-type="tone-practice" type="button"><span>声调</span><strong>Tone practice</strong><small>Train pitch and intent</small></button>
@@ -406,7 +381,7 @@
                     </div>
                 </div>
                 <div id="speaking-exercise" class="exercise-shell hidden">
-                    <div class="exercise-header"><button type="button" class="back-btn" data-back="speaking-menu"><span aria-hidden="true">←</span> Voice lab</button><div><span class="section-kicker">VOICE LAB</span><h2 id="speaking-title">Speaking Exercise</h2></div></div>
+                    <div class="exercise-header"><button type="button" class="back-btn" data-back="speaking-menu"><span aria-hidden="true">←</span> Voice lab</button><div><span class="section-kicker">SPEAKING</span><h2 id="speaking-title">Speaking Exercise</h2></div></div>
                     <div id="speaking-content"></div>
                     <div class="activity-sticky-bar" id="speaking-sticky-bar" hidden>
                         <button class="btn btn-secondary" type="button" id="prev-speaking-btn"><span aria-hidden="true">←</span> Prev</button>
@@ -417,11 +392,11 @@
                 </div>
             </section>
             <section id="module-vocabulary" class="module" role="tabpanel" aria-label="Vocabulary practice" hidden>
-                <header class="module-header neo-module-header"><span class="section-kicker">05 · MEMORY DECK</span><h1>Store the language<span>字</span></h1><p class="module-subtitle">A spaced repetition deck designed for durable recall.</p></header>
+                <header class="module-header neo-module-header"><span class="section-kicker">05 · VOCABULARY</span><h1>Vocabulary<span>字</span></h1><p class="module-subtitle">Choose an HSK level or browse words by topic.</p></header>
                 <div id="vocabulary-learner"></div>
             </section>
             <section id="module-achievements" class="module" role="tabpanel" aria-label="Achievements" hidden>
-                <header class="module-header neo-module-header"><span class="section-kicker">PROGRESS ARCHIVE</span><h1>Proof of progress<span>成</span></h1><p class="module-subtitle">Every focused session leaves a mark.</p></header>
+                <header class="module-header neo-module-header"><span class="section-kicker">PROGRESS ARCHIVE</span><h1>Achievements<span>成</span></h1><p class="module-subtitle">Track milestones across your practice sessions.</p></header>
                 <div id="achievements-grid" class="achievements-grid"></div>
             </section>
             <section id="module-placement" class="module" role="tabpanel" aria-label="Placement test" hidden>

@@ -148,13 +148,10 @@ var MobileShell = (function () {
         isInit = true;
 
         isPhone = checkPhone();
-        if (!isPhone) return;
-
-        buildTopbar();
-        updateTopbar();
-
-        if (typeof MobileTabBar !== 'undefined') {
-            MobileTabBar.init();
+        if (isPhone) {
+            buildTopbar();
+            updateTopbar();
+            if (typeof MobileTabBar !== 'undefined') MobileTabBar.init();
         }
 
         document.addEventListener('keydown', function (e) {
