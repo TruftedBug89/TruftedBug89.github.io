@@ -34,8 +34,8 @@ jobs:
         run: node --test
       - name: Build public news feed
         env:
-          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
-          X_USER_ID: ${{ secrets.X_USER_ID }}
+          TWEXAPI_KEY: ${{ secrets.TWEXAPI_KEY }}
+          X_SCREEN_NAME: ${{ secrets.X_SCREEN_NAME }}
         run: node .github/news/build.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v6

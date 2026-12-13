@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { collect, publicStories } from '../.github/news/reposts.mjs';
+import { collect } from '../.github/news/reposts.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 
@@ -18,35 +18,35 @@ test('home has four real destinations and both new pages resolve local assets', 
   assert.deepEqual(JSON.parse(read('news.json')).stories, []);
 });
 
-const owner = {id: '99887766', username: 'secret_curator'};
-const author = {id: '23456', username: 'lab', name: 'Research Lab'};
-const post = {id: '12345', author_id: author.id, text: 'Model release', created_at: '2026-01-03T00:00:00Z'};
+const owner = {id: '99887766', screen_name: 'secret_curator'};
+const author = {id: '23456', screen_name: 'lab', name: 'Research Lab'};
+const post = {tweet_id: '12345', user: author, text: 'Model release', created_at: '2026-01-03T00:00:00Z'};
+const wrapper = {tweet_id: '44444', user: owner, text: 'private wrapper', retweeted_tweet: post};
 
-test('reposts publish only the original source, never the curator or wrapper metadata', async () => {
-  const wrapper = {id: '44444', author_id: owner.id, text: 'private wrapper',
-    referenced_tweets: [{type: 'retweeted', id: post.id}]};
-  const timeline = {data: [wrapper, wrapper, {...wrapper, referenced_tweets: []},
-    {...wrapper, referenced_tweets: [{type:'quoted', id:'42'}]}], includes:{users:[owner]}};
-  const stories = await collect(async (path, params) => {
-    if (path === 'tweets') {
-      assert.equal(params.ids, post.id);
-      return {data:[post], includes:{users:[author]}};
-    }
-    assert.equal(params.exclude, 'replies');
-    return timeline;
-  }, owner.id);
-  assert.deepEqual(stories, [{author:author.name, handle:author.username, avatar:null,
-    published:post.created_at, text:post.text, url:'https://x.com/lab/status/12345'}]);
+test('TwexAPI requests only native reposts and publishes unique originals', async () => {
+  const stories = await collect(async query => {
+    assert.deepEqual(query, {searchTerms:['from:secret_curator filter:nativeretweets'], sortBy:'Latest'});
+    return {code:200, data:[wrapper, wrapper, post, {...wrapper, user:author},
+      {...wrapper, is_quote_status:true}, {...wrapper, retweeted_tweet:null}]};
+  }, '@Secret_Curator');
+  assert.deepEqual(stories, [{author:author.name, handle:author.screen_name, avatar:null,
+    published:'2026-01-03T00:00:00.000Z', text:post.text, url:'https://x.com/lab/status/12345'}]);
 });
 
-test('reject self-reposts, mentions, profile links, quotes, missing authors and protected sources', () => {
-  for (const extra of [{author_id:owner.id}, {text:'@SECRET_CURATOR'}, {text:owner.id},
-    {entities:{urls:[{expanded_url:'https://x.com/secret_curator'}]}},
-    {referenced_tweets:[{type:'quoted'}]}, {author_id:'missing'}]) {
-    assert.deepEqual(publicStories([post.id], {data:[{...post,...extra}], includes:{users:[owner,author]}}, owner), []);
+test('reject self-reposts, mentions, profile links, quotes, replies and protected sources', async () => {
+  for (const extra of [{user:owner}, {text:'@SECRET_CURATOR'}, {text:owner.id}, {text:wrapper.tweet_id},
+    {urls:['https://x.com/secret_curator']}, {urls:['https://x.com/someone']}, {quote:{}},
+    {in_reply_to:'123'}, {is_quote_status:true}, {user:null}, {user:{...author,protected:true}}]) {
+    const data = [{...wrapper, retweeted_tweet:{...post,...extra}}];
+    assert.deepEqual(await collect(async () => ({data}), owner.screen_name), []);
   }
-  assert.deepEqual(publicStories([post.id], {data:[post], includes:{users:[{...author,protected:true}]}}, owner), []);
-  assert.throws(() => publicStories([post.id], {}, undefined));
+});
+
+test('provider errors stop publication and invalid handles never reach search', async () => {
+  for (const result of [{code:429,data:[]}, {}, null]) {
+    await assert.rejects(collect(async () => result, owner.screen_name), /Invalid search/);
+  }
+  await assert.rejects(collect(() => assert.fail(), 'abc OR xyz'), /Invalid account/);
 });
 
 test('lazy vocabulary modules work in reverse load order and completed decks survive review', () => {

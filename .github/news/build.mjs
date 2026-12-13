@@ -1,13 +1,16 @@
 import { writeFile } from 'node:fs/promises';
 import { collect } from './reposts.mjs';
 
-const { X_BEARER_TOKEN, X_USER_ID } = process.env;
+const { TWEXAPI_KEY, X_SCREEN_NAME } = process.env;
 
-async function read(path, query) {
-  const url = new URL(path, 'https://api.x.com/2/');
-  url.search = new URLSearchParams(query);
-  const response = await fetch(url, {
-    headers: { Authorization: 'Bearer ' + X_BEARER_TOKEN },
+async function read(query) {
+  const response = await fetch('https://api.twexapi.io/twitter/advanced_search/page', {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + TWEXAPI_KEY,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(query),
     redirect: 'error',
     signal: AbortSignal.timeout(20000)
   });
@@ -15,16 +18,16 @@ async function read(path, query) {
   return response.json();
 }
 
-if (X_BEARER_TOKEN && X_USER_ID) {
+if (TWEXAPI_KEY && X_SCREEN_NAME) {
   try {
-    const stories = await collect(read, X_USER_ID);
+    const stories = await collect(read, X_SCREEN_NAME);
     await writeFile('news.json', JSON.stringify({ stories }));
   } catch {
-    // Upstream errors can include the private request URL. Never print them.
-    console.error('News refresh failed. Check X API access and Actions configuration.');
+    // Upstream errors can include the private search query. Never print them.
+    console.error('News refresh failed. Check TwexAPI access and Actions configuration.');
     process.exitCode = 1;
   }
-} else if (X_BEARER_TOKEN || X_USER_ID) {
+} else if (TWEXAPI_KEY || X_SCREEN_NAME) {
   console.error('News configuration is incomplete.');
   process.exitCode = 1;
 }
