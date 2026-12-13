@@ -13,7 +13,11 @@
                 var narrow = window.matchMedia && window.matchMedia('(max-width: 844px)').matches;
                 var tiny = window.matchMedia && window.matchMedia('(max-width: 520px)').matches;
                 if (tiny || (narrow && (touch || coarse))) {
-                    location.replace('mobile/');
+                    var lesson = location.hash.replace(/^#(?:module-)?/, '');
+                    if (lesson === 'achievements' || lesson === 'cookies') return;
+                    if (lesson === 'vocabulary') lesson = 'vocab';
+                    if (lesson === 'dashboard') lesson = 'home';
+                    location.replace('mobile/' + (lesson ? '#' + lesson : ''));
                 }
             } catch (e) {}
         })();
@@ -22,7 +26,7 @@
     <meta name="color-scheme" content="dark"><meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="ZHI Studio">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:;">
     <link rel="canonical" href="https://truftedbug89.github.io/chinese.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -209,7 +213,7 @@
                             <span class="section-index">SRS</span>
                         </div>
                         <p class="panel-copy">Review words as they come due.</p>
-                        <div id="review-stats" class="review-stats-grid"></div>
+                        <div id="review-stats"></div>
                         <div class="panel-actions">
                             <button type="button" class="btn btn-primary" id="start-smart-review">Start review <span aria-hidden="true">→</span></button>
                             <button type="button" class="btn btn-secondary" id="view-mistakes">Review mistakes</button>
@@ -464,7 +468,11 @@
     <script src="js/canvas-ui.js" defer></script><script src="components/tone-visualizer.js" defer></script>
     <script src="components/stroke-canvas.js" defer></script><script src="js/canvas-rings.js" defer></script>
     <script src="js/lazy-loader.js" defer></script><script src="js/future-ui.js" defer></script>
-    <script src="js/app.js" defer></script><script src="js/register-sw.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/study-start.js" defer></script>
+    <script src="js/study-controls.js" defer></script>
+    <script src="js/study-dialogs.js" defer></script>
+    <script src="js/register-sw.js" defer></script>
     <noscript>
         <div class="noscript-notice"><strong>ZHI Studio needs JavaScript to run the learning engine.</strong><span>Please enable JavaScript and refresh.</span></div>
     </noscript>

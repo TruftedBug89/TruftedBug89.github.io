@@ -87,7 +87,7 @@ const ConsentUI = {
             '    <button type="button" class="cm-consent__link" data-consent-action="config" aria-expanded="false" aria-controls="cookie-config-panel">Configurar</button>',
             '  </div>',
             '  <div class="cm-consent__footer">',
-            '    <a href="#" class="cm-consent__policy-link" data-consent-action="policy" role="button" tabindex="0">Pol\u00EDtica de Cookies</a>',
+            '    <a href="legal/cookies.html" class="cm-consent__policy-link">Pol\u00EDtica de Cookies</a>',
             '  </div>',
             '</div>',
             '<div class="cm-consent__config" id="cookie-config-panel" hidden>',
@@ -138,10 +138,6 @@ const ConsentUI = {
             self._saveConsent(analyticsOn ? 'all' : 'necessary', analyticsOn ? 'true' : 'false');
         });
 
-        banner.querySelector('[data-consent-action="policy"]').addEventListener('click', function (e) {
-            e.preventDefault();
-            self._openConfig();
-        });
     },
 
     _saveConsent(consent, analytics) {

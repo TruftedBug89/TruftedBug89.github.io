@@ -56,7 +56,7 @@ body .main-nav, body .mobile-topbar, body .mobile-tabbar, body .app-footer {
     border-color: var(--line);
     backdrop-filter: none;
 }
-body .main-nav { overflow-y: auto; height: 100dvh; }
+body .main-nav { min-width: 0; overflow-y: auto; height: 100dvh; }
 .nav-brand .nav-brand__seal {
     background: var(--seal);
     color: white;
@@ -259,7 +259,12 @@ body :is(.goal-item,.review-stat,.skills-stat-pill,.operations-card,.activity-it
 .weekly-chart-wrap { min-height: 120px; }
 .weekly-chart-section .weekly-chart { min-width: 0; }
 body .review-stats-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
-body .review-stat-item { padding: 8px 0; }
+body .review-stat-item { padding: 8px 0; min-width: 0; }
+body .review-stat-label { white-space: normal; overflow-wrap: anywhere; }
+#review-stats { container-type: inline-size; }
+@container (max-width: 420px) {
+    body .review-stats-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
 body .neo-panel--review { text-align: left; }
 body :is(.weekly-bar-label,.weekly-summary-label,.weekly-summary-avg,.mission-desc,.challenge-desc,
 .mission-progress-text,.mission-xp,.challenge-progress-text,.challenge-module,.freeze-label,
@@ -324,3 +329,5 @@ body .scroll-progress { background: transparent; }
     .mobile-topbar .topbar-brand { position: static; transform: none; }
     .mobile-topbar .topbar-chip { padding-inline: 3px; background: none; }
 }
+
+.main-nav .nav-brand { text-decoration: none; color: var(--ink); }

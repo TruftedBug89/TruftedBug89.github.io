@@ -7,7 +7,7 @@
   <title>TruftedBug89 · Home</title>
   <link rel="stylesheet" href="css/portal.css">
   <script>
-    if (location.hash === '#desktop' || location.hash.startsWith('#module-') ||
+    if (/^#(desktop|cookies|dashboard|placement|listening|reading|grammar|speaking|vocabulary|achievements)$/.test(location.hash) || location.hash.startsWith('#module-') ||
         new URLSearchParams(location.search).get('desktop') === '1') {
       location.replace('chinese.html' + location.search + location.hash);
     }

@@ -1,5 +1,5 @@
-const VERSION = '12';
-const CACHE_NAME = 'chinese-master-v12';
+const VERSION = '13';
+const CACHE_NAME = 'chinese-master-v13';
 const LARGE_DATA_FILES = [
   'reading-mega', 'hsk-quadruple', 'reading-charmatch-extra',
   'reading-passage-extra', 'dialogues-mega', 'listening-comprehension-extra',
@@ -51,6 +51,9 @@ const PRECACHE_URLS = [
   '/js/future-ui.js',
   '/js/analytics-engine.js',
   '/js/app.js',
+  '/js/study-start.js',
+  '/js/study-controls.js',
+  '/js/study-dialogs.js',
   '/js/audio.js',
   '/js/animations.js',
   '/js/data-loader.js',
